@@ -1,0 +1,122 @@
+import { memo, useEffect, useState, type ReactNode } from 'react';
+import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
+export interface BottomSheetProps {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+  headerAction?: ReactNode;
+  stacked?: boolean;
+  nested?: boolean;
+  disableEscape?: boolean;
+}
+
+const EXIT_DURATION_MS = 240;
+
+function canAnimateExit(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export const BottomSheet = memo(function BottomSheet({
+  open,
+  onClose,
+  title,
+  children,
+  headerAction,
+  stacked = false,
+  nested = false,
+  disableEscape = false,
+}: BottomSheetProps) {
+  const { t } = useTranslation();
+  const [rendered, setRendered] = useState(open);
+  const [closing, setClosing] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      setClosing(false);
+      return;
+    }
+    if (!rendered) return;
+    if (!canAnimateExit()) {
+      setRendered(false);
+      setClosing(false);
+      return;
+    }
+    setClosing(true);
+    const timer = window.setTimeout(() => {
+      setRendered(false);
+      setClosing(false);
+    }, EXIT_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [open, rendered]);
+
+  useEffect(() => {
+    if (!open || disableEscape) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, disableEscape, onClose]);
+
+  if (!rendered) return null;
+
+  const zIndexClass = nested ? 'z-50' : 'z-40';
+  const backdropBgClass = nested ? 'bg-slate-950/45' : 'bg-slate-950/70 backdrop-blur-sm';
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      aria-hidden={closing || undefined}
+      className={`fixed inset-0 ${zIndexClass} flex items-end justify-center overflow-hidden ${backdropBgClass} ${
+        closing ? 'animate-backdrop-exit pointer-events-none' : 'animate-backdrop-enter'
+      }`}
+      onClick={closing ? undefined : onClose}
+    >
+      <div
+        className={`w-full max-w-[480px] ${
+          closing ? 'animate-sheet-exit' : 'animate-sheet-enter'
+        }`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div
+          className={`-mb-4 flex max-h-[92dvh] w-full flex-col rounded-t-3xl border-x border-t border-slate-700/70 bg-gradient-to-b from-slate-900 to-[#14193d] px-5 pb-4 pt-3 shadow-2xl transition-all duration-300 ease-out origin-top ${
+            stacked
+              ? 'pointer-events-none -translate-y-5 scale-[0.94] brightness-75'
+              : 'translate-y-0 scale-100 brightness-100'
+          }`}
+        >
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-2.5 h-1 w-10 shrink-0 rounded-full bg-slate-600/70 sm:mb-3.5"
+          />
+
+          <div className="mb-2.5 flex shrink-0 items-center justify-between gap-2 sm:mb-3.5">
+            <h2 className="text-lg font-bold text-white">{title}</h2>
+            <div className="flex items-center gap-2">
+              {headerAction}
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t('common.cancel')}
+                className="btn-rim-slate flex h-9 w-9 items-center justify-center rounded-full text-slate-200 transition-all hover:text-white active:scale-95"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          </div>
+
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+});

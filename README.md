@@ -1,0 +1,34 @@
+# Brandt-Daroff Timer (`brandt-daroff-lite`)
+
+A lightweight, offline-first PWA interval timer for Brandt-Daroff-type exercises.
+
+> **Disclaimer:** This is **not** a medical app or medical device. It is strictly a configurable interval timer and does not provide medical advice, diagnosis, or treatment.
+
+## Features
+
+- **5-step repeating cycle timer**: Sitting → Lying right → Short rest → Lying left → Long rest.
+- **Configurable timings** (with defaults ready to use):
+  - Cycles per session (`5`)
+  - Position duration (`30s`)
+  - Rest between positions (`30s`)
+  - Rest between cycles (`2 min`)
+- **In-memory pause recovery**: Going back mid-timer preserves the exact paused state in memory so you can **Continue** or **Restart**.
+- **Audio & vibration cues** (configurable, can be muted) + Screen Wake Lock.
+- **Installable offline PWA** with an in-app **Add to Home Screen** guide (Android & iOS).
+- **5 languages**: English, Català, Español, Français, Deutsch.
+- **Privacy-first**: Local preferences in `localStorage`, cookie-free visit counts (GoatCounter), and optional anonymous 4-level feedback backed by a minimal Cloudflare Worker (`packages/feedback-worker/`). See [PRIVACY.md](PRIVACY.md).
+
+## Commands
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run lint
+npm run typecheck
+npm run test
+npm run test:coverage
+npm run test:worker
+npm run test:e2e
+npm run deploy
+```

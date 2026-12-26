@@ -1,0 +1,11 @@
+{
+  "name": "brandt-daroff-lite-feedback-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/index.test.js",
+    "dev": "wrangler dev -c wrangler.local.toml",
+    "deploy": "wrangler deploy -c wrangler.local.toml"
+  }
+}

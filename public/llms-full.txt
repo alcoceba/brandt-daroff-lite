@@ -1,0 +1,59 @@
+# Brandt-Daroff Timer (`brandt-daroff-lite`) — Full Reference
+
+> Lightweight, offline-first PWA interval timer for Brandt-Daroff-type exercises. Strictly a general-purpose interval timer — NOT a medical app or medical device.
+
+Canonical URL: https://alcoceba.github.io/brandt-daroff-lite/
+Repository: https://github.com/alcoceba/brandt-daroff-lite
+License: CC-BY-NC-4.0
+
+---
+
+## 1. Scope & Non-Medical Disclaimer
+
+- **Brandt-Daroff Timer** is strictly a configurable countdown interval timer pre-filled with common Brandt-Daroff exercise durations.
+- It is **not** a medical application or medical device.
+- It does **not** offer medical advice, diagnosis, clinical guidance, or treatment monitoring.
+- It intentionally includes **no** session history, streaks, calendars, or health tracking.
+
+## 2. Timer Sequence & Configurable Defaults
+
+Each run repeats a configurable number of cycles (default: **5 cycles**, range: 1–10):
+
+1. **Sitting (start transition)** — Waits for user tap (`Start`) to begin.
+2. **Lying on right side** — Default `30s` (editable `5s`–`120s`, presets `15s`, `30s`, `45s`, `1m`).
+3. **Short rest (sitting)** — Default `30s` (editable `0s`–`120s`, presets `0s`, `15s`, `30s`, `45s`).
+4. **Lying on left side** — Uses the same configured position duration (`30s` default).
+5. **Long rest between cycles** — Default `2m` (`120s`, editable `0s`–`10m`, presets `1m`, `2m`, `3m`, `5m`). Omitted automatically after the final cycle.
+
+### Additional Timer Features
+
+- **Audio & vibration cues**: Synthesized Web Audio tones (start, rest, countdown ticks, long rest, completion) and optional `navigator.vibrate` patterns, toggleable from Home, Timer menu, or Settings.
+- **Pause recovery**: Pressing Back mid-timer preserves the exact paused cycle, phase, and remaining seconds in memory only (not persisted to `localStorage`). Returning to Home offers one-tap **Continue** (re-entering paused with a single **Resume** button) or **Restart** with a confirmation drawer.
+- **Screen Wake Lock**: Uses the Screen Wake Lock API while the timer is active to keep the screen awake.
+
+## 3. Internationalization
+
+Available in 5 languages (auto-detected from browser locale on first launch, changeable anytime):
+
+- English (`en`)
+- Català (`ca`)
+- Español (`es`)
+- Français (`fr`)
+- Deutsch (`de`)
+
+## 4. Offline PWA & Installation
+
+- Built with `vite-plugin-pwa` (Workbox service worker precaching application assets for full offline operation).
+- Installable on Android, iOS (Safari), and desktop browsers, with an in-app **Add to Home Screen** guide inside Settings (`beforeinstallprompt` button when available + Android/iOS step-by-step instructions).
+
+## 5. Privacy & Data Handling
+
+- **Zero accounts & zero health data**: No login, no user profile, no session history.
+- **Local storage (`brandt-daroff-lite-store`)**: Stores only language, configured timer durations, sound/vibration toggles, onboarding acknowledgment, and local feedback prompt state.
+- **Cookie-free visit counts (GoatCounter)**: Uses GoatCounter (`https://brand-daroff.goatcounter.com/count`) for aggregate page-view counts without cookies or cross-site tracking (GDPR-compliant).
+- **Optional anonymous feedback**: Submitting one of 4 ratings (`great`, `good`, `okay`, `bad`) sends a single `POST` request (`credentials: "omit"`) containing only `{ rating, version, browser }` (where `browser` is `"chrome-web" | "firefox-web" | "safari-web" | "edge-web" | "other-web"`). No IP address, cookies, user IDs, or free text are stored. Worker source: `packages/feedback-worker/`.
+
+## 6. Technical Stack
+
+- React 19, TypeScript, Vite 6, Tailwind CSS 3, Zustand, `react-i18next`, Lucide icons, Web Audio API, View Transitions API.
+- Automated testing: Vitest (unit + coverage), Node test runner (Cloudflare Worker), Playwright (end-to-end).

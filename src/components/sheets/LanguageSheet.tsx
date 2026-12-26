@@ -1,0 +1,96 @@
+import { memo, useEffect, useMemo, useState } from 'react';
+import { Check, Search } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { Language } from '@/types';
+import { LANGUAGES } from '@/constants/languages';
+import { BottomSheet } from '@/components/core/BottomSheet';
+
+interface LanguageSheetProps {
+  open: boolean;
+  currentLanguage: Language;
+  onSelect: (code: Language) => void;
+  onClose: () => void;
+  nested?: boolean;
+}
+
+export const LanguageSheet = memo(function LanguageSheet({
+  open,
+  currentLanguage,
+  onSelect,
+  onClose,
+  nested = false,
+}: LanguageSheetProps) {
+  const { t } = useTranslation();
+  const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    if (!open) setQuery('');
+  }, [open]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return LANGUAGES;
+    return LANGUAGES.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) || item.code.toLowerCase().includes(q),
+    );
+  }, [query]);
+
+  return (
+    <BottomSheet open={open} onClose={onClose} title={t('language.title')} nested={nested}>
+      <div className="relative mb-3 shrink-0">
+        <Search
+          size={15}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+        />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t('language.searchPlaceholder')}
+          aria-label={t('language.searchPlaceholder')}
+          className="w-full rounded-xl border border-slate-700/70 bg-slate-950/60 py-2.5 pl-9 pr-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-brand-500/70"
+        />
+      </div>
+
+      <ul className="flex max-h-[45dvh] flex-col gap-1.5 overflow-y-auto pr-0.5">
+        {filtered.length === 0 ? (
+          <li className="py-6 text-center text-sm text-slate-400">
+            {t('language.noResults')}
+          </li>
+        ) : (
+          filtered.map(({ code, label }) => {
+            const active = code === currentLanguage;
+            return (
+              <li key={code}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelect(code);
+                    onClose();
+                  }}
+                  aria-pressed={active}
+                  className={`flex min-h-[48px] w-full items-center justify-between rounded-xl border px-3.5 text-sm font-semibold transition-all active:scale-[0.99] ${
+                    active
+                      ? 'border-brand-500/50 bg-brand-500/15 text-white'
+                      : 'border-transparent bg-slate-800/35 text-slate-200 hover:bg-slate-800/75 hover:text-white'
+                  }`}
+                >
+                  <span>{label}</span>
+                  {active ? (
+                    <Check size={17} className="text-brand-400" />
+                  ) : (
+                    <span className="text-[11px] font-bold uppercase text-slate-500">
+                      {code}
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })
+        )}
+      </ul>
+    </BottomSheet>
+  );
+});
