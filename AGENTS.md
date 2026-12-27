@@ -15,7 +15,7 @@ A lightweight, frontend-only PWA interval timer for Brandt-Daroff-type exercises
 - React 19 + Vite + TypeScript + Tailwind CSS
 - `vite-plugin-pwa` (offline + installable)
 - `zustand` + `localStorage`
-- `react-i18next` (`en`, `ca`, `es`, `fr`, `de`)
+- `react-i18next` (15 languages: `en`, `ca`, `es`, `eu`, `gl`, `fr`, `de`, `pt`, `it`, `nl`, `pl`, `zh`, `ja`, `ko`, `hi`)
 - Web Audio API + `navigator.vibrate`
 - Vitest + Playwright E2E
 
@@ -35,5 +35,5 @@ A lightweight, frontend-only PWA interval timer for Brandt-Daroff-type exercises
 
 - Code, comments, and commit messages in English.
 - No comments unless requested.
-- i18n every user-facing string in all 5 languages (`src/i18n/resources.ts`).
+- i18n every user-facing string in all 15 languages (`src/i18n/resources.ts` and `src/i18n/locales/`).
 - Never commit changes unless explicitly asked.

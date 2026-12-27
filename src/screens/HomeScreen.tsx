@@ -96,6 +96,7 @@ export const HomeScreen = memo(function HomeScreen({
 
           <button
             type="button"
+            data-iris-origin=""
             onClick={onStartTimer}
             aria-label={pausedSession ? t('home.resume') : t('home.start')}
             className="group relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full p-[5px] shadow-[0_14px_40px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] sm:h-52 sm:w-52"
@@ -108,19 +109,26 @@ export const HomeScreen = memo(function HomeScreen({
             />
             <span className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-1.5 rounded-full bg-slate-950/90 text-white backdrop-blur-md">
               <Play
-                size={pausedSession ? 40 : 44}
+                size={40}
                 fill="currentColor"
                 className="translate-x-0.5 text-white transition-transform duration-200 group-hover:scale-105"
               />
               <span className="text-base font-extrabold uppercase tracking-[0.14em] text-white">
                 {pausedSession ? t('home.resumeShort') : t('home.startShort')}
               </span>
-              {pausedSession && (
+              {pausedSession ? (
                 <span className="text-xs font-semibold tabular-nums text-amber-300">
                   {t('home.pausedCycleSummary', {
                     x: pausedSession.cycleIndex + 1,
                     total: config.cyclesPerSession,
                     time: pausedTimeLabel,
+                  })}
+                </span>
+              ) : (
+                <span className="text-xs font-semibold tabular-nums text-slate-400">
+                  {t('home.sessionSummary', {
+                    time: formatCompactDuration(estimatedSeconds),
+                    cycles: config.cyclesPerSession,
                   })}
                 </span>
               )}
@@ -129,26 +137,13 @@ export const HomeScreen = memo(function HomeScreen({
         </div>
 
         <div className="flex flex-col items-center gap-2.5">
-          {pausedSession ? (
+          {pausedSession && (
             <div className="inline-flex items-center gap-2.5 rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-100 shadow-sm backdrop-blur-md">
               <span
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]"
               />
               <span>{t('home.pausedPhase', { phase: t(pausedPhaseKey) })}</span>
-            </div>
-          ) : (
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-slate-700/70 bg-slate-900/55 px-4 py-2 text-sm font-semibold text-slate-100 shadow-sm backdrop-blur-md">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-brand-400 shadow-[0_0_8px_rgba(74,222,128,0.85)]"
-              />
-              <span className="tabular-nums">
-                {t('home.sessionSummary', {
-                  time: formatCompactDuration(estimatedSeconds),
-                  cycles: config.cyclesPerSession,
-                })}
-              </span>
             </div>
           )}
 

@@ -167,9 +167,14 @@ describe('App routing', () => {
     for (const [navLang, expected] of [
       ['ca-ES', 'ca'],
       ['es-ES', 'es'],
+      ['eu-ES', 'eu'],
+      ['gl-ES', 'gl'],
       ['fr-FR', 'fr'],
       ['de-DE', 'de'],
-      ['ja-JP', 'en'],
+      ['pt-BR', 'pt'],
+      ['ja-JP', 'ja'],
+      ['zh-CN', 'zh'],
+      ['sv-SE', 'en'],
     ] as const) {
       Object.defineProperty(navigator, 'language', { value: navLang, configurable: true });
       useTreatmentStore.getState().fullReset();
@@ -181,6 +186,69 @@ describe('App routing', () => {
 
     Object.defineProperty(navigator, 'language', { value: originalLanguage, configurable: true });
     expect(startViewTransition).toHaveBeenCalled();
+    await act(async () => {
+      await finished;
+    });
+    delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
+  });
+
+  it('sets iris-in, iris-out, sheet-in, and sheet-out view transition attributes and iris origin variables', async () => {
+    const transitions: string[] = [];
+    const finished = Promise.resolve();
+    const startViewTransition = vi.fn((cb: () => void) => {
+      transitions.push(document.documentElement.dataset.transition ?? '');
+      cb();
+      return { finished };
+    });
+    Object.defineProperty(document, 'startViewTransition', {
+      value: startViewTransition,
+      configurable: true,
+    });
+
+    useTreatmentStore.getState().completeOnboarding();
+    render(<App />);
+    passSplash();
+
+    const shell = document.querySelector('.app-shell') as HTMLElement;
+    const heroBtn = document.querySelector('[data-iris-origin]') as HTMLElement;
+    vi.spyOn(shell, 'getBoundingClientRect').mockReturnValue({
+      left: 100,
+      top: 0,
+      width: 480,
+      height: 800,
+      right: 580,
+      bottom: 800,
+      x: 100,
+      y: 0,
+      toJSON: () => ({}),
+    });
+    vi.spyOn(heroBtn, 'getBoundingClientRect').mockReturnValue({
+      left: 244,
+      top: 280,
+      width: 192,
+      height: 192,
+      right: 436,
+      bottom: 472,
+      x: 244,
+      y: 280,
+      toJSON: () => ({}),
+    });
+
+    fireEvent.click(heroBtn);
+    expect(document.documentElement.style.getPropertyValue('--iris-x')).toBe('240.0px');
+    expect(document.documentElement.style.getPropertyValue('--iris-y')).toBe('376.0px');
+    expect(document.documentElement.style.getPropertyValue('--iris-r')).toBe('96.0px');
+    expect(Number.parseFloat(document.documentElement.style.getPropertyValue('--iris-r-max'))).toBeGreaterThan(480);
+
+    fireEvent.click(screen.getByRole('button', { name: 'common.back' }));
+    fireEvent.click(screen.getByRole('button', { name: 'footer.legal' }));
+    fireEvent.click(screen.getByRole('button', { name: 'common.back' }));
+
+    expect(transitions).toContain('iris-in');
+    expect(transitions).toContain('iris-out');
+    expect(transitions).toContain('sheet-in');
+    expect(transitions).toContain('sheet-out');
+
     await act(async () => {
       await finished;
     });

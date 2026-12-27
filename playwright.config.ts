@@ -23,7 +23,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:4173/brandt-daroff-lite/',
+    baseURL: 'http://localhost:4173/',
     viewport: { width: 430, height: 860 },
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
@@ -37,7 +37,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run preview -- --port 4173 --strictPort',
-    url: 'http://localhost:4173/brandt-daroff-lite/',
+    url: 'http://localhost:4173/',
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
   },

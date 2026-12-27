@@ -76,13 +76,19 @@ export const BottomSheet = memo(function BottomSheet({
       aria-modal="true"
       aria-label={title}
       aria-hidden={closing || undefined}
-      className={`fixed inset-0 ${zIndexClass} flex items-end justify-center overflow-hidden ${backdropBgClass} ${
-        closing ? 'animate-backdrop-exit pointer-events-none' : 'animate-backdrop-enter'
+      className={`fixed inset-0 ${zIndexClass} flex items-end justify-center overflow-hidden ${
+        closing ? 'pointer-events-none' : ''
       }`}
       onClick={closing ? undefined : onClose}
     >
       <div
-        className={`w-full max-w-[480px] ${
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 ${backdropBgClass} ${
+          closing ? 'animate-backdrop-exit' : 'animate-backdrop-enter'
+        }`}
+      />
+      <div
+        className={`relative z-10 w-full max-w-[480px] ${
           closing ? 'animate-sheet-exit' : 'animate-sheet-enter'
         }`}
         onClick={(e) => e.stopPropagation()}

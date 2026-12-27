@@ -1,3 +1,14 @@
+import { eu } from '@/i18n/locales/eu';
+import { gl } from '@/i18n/locales/gl';
+import { pt } from '@/i18n/locales/pt';
+import { it } from '@/i18n/locales/it';
+import { nl } from '@/i18n/locales/nl';
+import { pl } from '@/i18n/locales/pl';
+import { zh } from '@/i18n/locales/zh';
+import { ja } from '@/i18n/locales/ja';
+import { ko } from '@/i18n/locales/ko';
+import { hi } from '@/i18n/locales/hi';
+
 const en = {
   app: {
     name: 'Brandt-Daroff',
@@ -36,7 +47,7 @@ const en = {
     confirmRestartBody: 'This will discard your paused progress and start again from cycle 1.',
     pausedCycleSummary: 'Cycle {{x}}/{{total}} · {{time}}',
     pausedPhase: 'Paused · {{phase}}',
-    sessionSummary: 'Total time {{time}} · {{cycles}} cycles',
+    sessionSummary: '{{time}} · {{cycles}} cycles',
     sequenceTitle: 'Cycle sequence',
     stepRight: 'Right',
     stepLeft: 'Left',
@@ -183,7 +194,7 @@ const ca: typeof en = {
     confirmRestartBody: 'Es descartarà l\'estat pausat actual i tornaràs a començar des del cicle 1.',
     pausedCycleSummary: 'Cicle {{x}}/{{total}} · {{time}}',
     pausedPhase: 'En pausa · {{phase}}',
-    sessionSummary: 'Temps total {{time}} · {{cycles}} cicles',
+    sessionSummary: '{{time}} · {{cycles}} cicles',
     sequenceTitle: 'Seqüència del cicle',
     stepRight: 'Dreta',
     stepLeft: 'Esquerra',
@@ -330,7 +341,7 @@ const es: typeof en = {
     confirmRestartBody: 'Se descartará el estado pausado actual y volverás a empezar desde el ciclo 1.',
     pausedCycleSummary: 'Ciclo {{x}}/{{total}} · {{time}}',
     pausedPhase: 'En pausa · {{phase}}',
-    sessionSummary: 'Tiempo total {{time}} · {{cycles}} ciclos',
+    sessionSummary: '{{time}} · {{cycles}} ciclos',
     sequenceTitle: 'Secuencia del ciclo',
     stepRight: 'Derecha',
     stepLeft: 'Izquierda',
@@ -477,7 +488,7 @@ const fr: typeof en = {
     confirmRestartBody: 'La progression en pause sera effacée et vous repartirez du cycle 1.',
     pausedCycleSummary: 'Cycle {{x}}/{{total}} · {{time}}',
     pausedPhase: 'En pause · {{phase}}',
-    sessionSummary: 'Temps total {{time}} · {{cycles}} cycles',
+    sessionSummary: '{{time}} · {{cycles}} cycles',
     sequenceTitle: 'Séquence du cycle',
     stepRight: 'Droite',
     stepLeft: 'Gauche',
@@ -624,7 +635,7 @@ const de: typeof en = {
     confirmRestartBody: 'Der pausierte Stand wird verworfen und du beginnst wieder bei Zyklus 1.',
     pausedCycleSummary: 'Zyklus {{x}}/{{total}} · {{time}}',
     pausedPhase: 'Pausiert · {{phase}}',
-    sessionSummary: 'Gesamtzeit {{time}} · {{cycles}} Zyklen',
+    sessionSummary: '{{time}} · {{cycles}} Zyklen',
     sequenceTitle: 'Zyklus-Ablauf',
     stepRight: 'Rechts',
     stepLeft: 'Links',
@@ -733,10 +744,22 @@ const de: typeof en = {
   },
 };
 
+export type TranslationSchema = typeof en;
+
 export const resources = {
   en: { translation: en },
   ca: { translation: ca },
   es: { translation: es },
+  eu: { translation: eu },
+  gl: { translation: gl },
   fr: { translation: fr },
   de: { translation: de },
+  pt: { translation: pt },
+  it: { translation: it },
+  nl: { translation: nl },
+  pl: { translation: pl },
+  zh: { translation: zh },
+  ja: { translation: ja },
+  ko: { translation: ko },
+  hi: { translation: hi },
 };

@@ -15,7 +15,7 @@ A lightweight, offline-first PWA interval timer for Brandt-Daroff-type exercises
 - **In-memory pause recovery**: Going back mid-timer preserves the exact paused state in memory so you can **Continue** or **Restart**.
 - **Audio & vibration cues** (configurable, can be muted) + Screen Wake Lock.
 - **Installable offline PWA** with an in-app **Add to Home Screen** guide (Android & iOS).
-- **5 languages**: English, Català, Español, Français, Deutsch.
+- **15 languages**: English, Català, Castellano, Euskara, Galego, Français, Deutsch, Português, Italiano, Nederlands, Polski, 中文, 日本語, 한국어, हिन्दी.
 - **Privacy-first**: Local preferences in `localStorage`, cookie-free visit counts (GoatCounter), and optional anonymous 4-level feedback backed by a minimal Cloudflare Worker (`packages/feedback-worker/`). See [PRIVACY.md](PRIVACY.md).
 
 ## Commands

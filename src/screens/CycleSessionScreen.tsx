@@ -1,4 +1,4 @@
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTreatmentStore } from '@/store/useTreatmentStore';
 import { useCycleSession } from '@/hooks/useCycleSession';
@@ -18,6 +18,14 @@ const GLOW: Record<PositionKind, string> = {
   'lying-left': 'bg-green-500/25',
   rest: 'bg-yellow-500/25',
   'long-rest': 'bg-red-500/25',
+};
+
+const VT_GLOW_RGBA: Record<PositionKind, string> = {
+  sitting: 'rgba(234, 179, 8, 0.22)',
+  'lying-right': 'rgba(34, 197, 94, 0.22)',
+  'lying-left': 'rgba(34, 197, 94, 0.22)',
+  rest: 'rgba(234, 179, 8, 0.22)',
+  'long-rest': 'rgba(239, 68, 68, 0.22)',
 };
 
 interface CycleSessionScreenProps {
@@ -47,7 +55,9 @@ export const CycleSessionScreen = memo(function CycleSessionScreen({ onExit }: C
     isPaused,
     awaitingResume,
     secondsRemaining,
+    cycleIndex,
     cycleNumber,
+    positionIndex,
     dialog,
     setDialog,
     showCompletion,
@@ -59,6 +69,11 @@ export const CycleSessionScreen = memo(function CycleSessionScreen({ onExit }: C
   } = useCycleSession({ onExit });
 
   const glowClass = isPaused ? 'bg-yellow-500/30' : GLOW[position.kind];
+  const vtGlowRgba = isPaused ? 'rgba(234, 179, 8, 0.24)' : VT_GLOW_RGBA[position.kind];
+
+  useEffect(() => {
+    document.documentElement.style.setProperty('--vt-timer-glow', vtGlowRgba);
+  }, [vtGlowRgba]);
 
   if (showCompletion) {
     return (
@@ -96,6 +111,7 @@ export const CycleSessionScreen = memo(function CycleSessionScreen({ onExit }: C
       />
 
       <CyclePositionView
+        stepKey={`${cycleIndex}:${positionIndex}`}
         position={position}
         isTransition={isTransition}
         isPaused={isPaused}

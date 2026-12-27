@@ -4,8 +4,24 @@ import { DEFAULT_CONFIG, DEFAULT_SETTINGS } from './treatment';
 import { POSITIONS, getDurationSeconds, getEstimatedSessionSeconds } from './positions';
 
 describe('constants', () => {
-  it('defines 5 supported languages', () => {
-    expect(LANGUAGES.map((l) => l.code)).toEqual(['en', 'ca', 'es', 'fr', 'de']);
+  it('defines 15 supported languages', () => {
+    expect(LANGUAGES.map((l) => l.code)).toEqual([
+      'en',
+      'ca',
+      'es',
+      'eu',
+      'gl',
+      'fr',
+      'de',
+      'pt',
+      'it',
+      'nl',
+      'pl',
+      'zh',
+      'ja',
+      'ko',
+      'hi',
+    ]);
   });
 
   it('provides Brandt-Daroff default timer values', () => {

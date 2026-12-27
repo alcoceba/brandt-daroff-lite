@@ -8,6 +8,7 @@ export interface CountdownControls {
   resume: () => void;
   pause: () => void;
   stop: () => void;
+  halt: () => void;
   setOnComplete: (cb?: () => void) => void;
   getRemaining: () => number;
 }
@@ -98,6 +99,14 @@ export function useCountdown(): CountdownControls {
     setIsRunning(false);
   }, []);
 
+  const halt = useCallback(() => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    endRef.current = null;
+  }, []);
+
   const getRemaining = useCallback(() => {
     if (endRef.current !== null) {
       return Math.max((endRef.current - performance.now()) / 1000, 0);
@@ -112,5 +121,5 @@ export function useCountdown(): CountdownControls {
     [],
   );
 
-  return { secondsRemaining, isRunning, start, setPaused, resume, pause, stop, setOnComplete, getRemaining };
+  return { secondsRemaining, isRunning, start, setPaused, resume, pause, stop, halt, setOnComplete, getRemaining };
 }

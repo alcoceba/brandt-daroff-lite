@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { POSITIONS, getDurationSeconds } from '@/constants/positions';
 import { useTreatmentStore } from '@/store/useTreatmentStore';
 import { useCountdown } from '@/hooks/useCountdown';
@@ -41,7 +41,7 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
   const elapsedBeforeRunRef = useRef(validInitialPaused?.elapsedSeconds ?? 0);
   const activeRunStartRef = useRef<number | null>(validInitialPaused ? null : performance.now());
   const completedDurationRef = useRef<number | null>(null);
-  const { secondsRemaining, isRunning, start, setPaused, resume, pause, stop, setOnComplete, getRemaining } =
+  const { secondsRemaining, isRunning, start, setPaused, resume, pause, stop, halt, setOnComplete, getRemaining } =
     useCountdown();
 
   const position: PositionDef = POSITIONS[positionIndex];
@@ -92,7 +92,7 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
     } else {
       clearPausedSession();
     }
-    stop();
+    halt();
     scheduler.cancel();
     onExit();
   }, [
@@ -105,7 +105,7 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
     savePausedSession,
     clearPausedSession,
     sessionElapsedSeconds,
-    stop,
+    halt,
     scheduler,
     onExit,
   ]);
@@ -150,7 +150,7 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
 
   const bypassRef = useRef(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (showCompletion) return;
     if (isTransition) {
       restoredStepKeyRef.current = null;
@@ -226,16 +226,19 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
   };
 
   const isPaused = intentionallyPaused && !isRunning && !isTransition;
+  const startingStep = !isTransition && !intentionallyPaused && !isRunning && secondsRemaining === 0 && duration > 0;
+  const displayIsRunning = isRunning || startingStep;
+  const displaySecondsRemaining = startingStep ? duration : secondsRemaining;
 
   return {
     config,
     position,
     isTransition,
     duration,
-    isRunning,
+    isRunning: displayIsRunning,
     isPaused,
     awaitingResume,
-    secondsRemaining,
+    secondsRemaining: displaySecondsRemaining,
     cycleIndex,
     cycleNumber,
     positionIndex,

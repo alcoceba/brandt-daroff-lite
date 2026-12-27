@@ -98,4 +98,23 @@ describe('CycleSessionScreen', () => {
     expect(screen.getByRole('button', { name: 'cycle.pause' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'cycle.next' })).toBeInTheDocument();
   });
+
+  it('triggers iris pulse, ring bloom, and directional 3D medallion flip across step changes', () => {
+    const { container } = render(<CycleSessionScreen onExit={onExit} />);
+
+    expect(container.querySelector('.animate-step-iris-wave')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /cycle\.start/i }));
+    expect(container.querySelector('.animate-step-iris-wave')).toBeInTheDocument();
+    expect(container.querySelector('.animate-medallion-flip-right')).toBeInTheDocument();
+    expect(container.querySelector('.animate-timer-bloom')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /cycle\.next/i }));
+    expect(container.querySelector('.animate-medallion-flip-up')).toBeInTheDocument();
+    expect(container.querySelector('.animate-timer-pulse')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /cycle\.next/i }));
+    expect(container.querySelector('.animate-medallion-flip-left')).toBeInTheDocument();
+    expect(container.querySelector('.animate-timer-pulse')).toBeInTheDocument();
+  });
 });

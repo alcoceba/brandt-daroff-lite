@@ -189,6 +189,23 @@ describe('useCountdown hook', () => {
     expect(result.current.secondsRemaining).toBeCloseTo(15, 1);
   });
 
+  it('cancels animation frame on halt without resetting secondsRemaining or isRunning', () => {
+    const cancelSpy = vi.spyOn(window, 'cancelAnimationFrame');
+    const { result } = renderHook(() => useCountdown());
+
+    act(() => {
+      result.current.start(30);
+    });
+    act(() => {
+      result.current.halt();
+    });
+
+    expect(cancelSpy).toHaveBeenCalled();
+    expect(result.current.isRunning).toBe(true);
+    expect(result.current.secondsRemaining).toBe(30);
+    cancelSpy.mockRestore();
+  });
+
   it('cancels animation frame on unmount', () => {
     const cancelSpy = vi.spyOn(window, 'cancelAnimationFrame');
     const { result, unmount } = renderHook(() => useCountdown());

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import i18n from '@/i18n';
 import type { Language, Route } from '@/types';
+import { DEFAULT_LANGUAGE, LANGUAGES } from '@/constants/languages';
 import { useTreatmentStore } from '@/store/useTreatmentStore';
 import { WizardScreen } from '@/screens/WizardScreen';
 import { HomeScreen } from '@/screens/HomeScreen';
@@ -18,7 +19,14 @@ import { initPwaInstallListener } from '@/utils/pwaInstall';
 import { registerAudioUnlock, unlockAudio } from '@/utils/sound';
 
 type ActiveSheet = 'none' | 'settings' | 'reconfigure' | 'feedback';
-type TransitionDirection = 'forward' | 'back' | 'fade';
+type TransitionDirection =
+  | 'iris-in'
+  | 'iris-out'
+  | 'sheet-in'
+  | 'sheet-out'
+  | 'forward'
+  | 'back'
+  | 'fade';
 
 function isPrivacyHash(hash: string): boolean {
   const normalized = hash.replace(/^#\/?/, '').toLowerCase();
@@ -26,10 +34,36 @@ function isPrivacyHash(hash: string): boolean {
 }
 
 const FALLBACK_ANIMATION: Record<TransitionDirection, string> = {
+  'iris-in': 'animate-screen-iris-in',
+  'iris-out': 'animate-screen-iris-out',
+  'sheet-in': 'animate-screen-sheet-in',
+  'sheet-out': 'animate-screen-sheet-out',
   forward: 'animate-screen-forward',
   back: 'animate-screen-back',
   fade: 'animate-screen-fade',
 };
+
+function captureIrisOrigin() {
+  const shell = document.querySelector('.app-shell');
+  const trigger = document.querySelector('[data-iris-origin]');
+  if (!shell || !trigger) return;
+  const shellRect = shell.getBoundingClientRect();
+  const btnRect = trigger.getBoundingClientRect();
+  if (shellRect.width <= 0 || shellRect.height <= 0 || btnRect.width <= 0) return;
+
+  const x = btnRect.left + btnRect.width / 2 - shellRect.left;
+  const y = btnRect.top + btnRect.height / 2 - shellRect.top;
+  const r = btnRect.width / 2;
+  const maxX = Math.max(x, shellRect.width - x);
+  const maxY = Math.max(y, shellRect.height - y);
+  const rMax = Math.hypot(maxX, maxY) + 24;
+
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty('--iris-x', `${x.toFixed(1)}px`);
+  rootStyle.setProperty('--iris-y', `${y.toFixed(1)}px`);
+  rootStyle.setProperty('--iris-r', `${r.toFixed(1)}px`);
+  rootStyle.setProperty('--iris-r-max', `${rMax.toFixed(1)}px`);
+}
 
 function supportsViewTransitions(): boolean {
   return (
@@ -61,12 +95,9 @@ function runScreenTransition(direction: TransitionDirection, update: () => void)
 }
 
 function detectLanguage(): Language {
-  const lang = (navigator.language ?? '').toLowerCase();
-  if (lang.startsWith('ca')) return 'ca';
-  if (lang.startsWith('es')) return 'es';
-  if (lang.startsWith('fr')) return 'fr';
-  if (lang.startsWith('de')) return 'de';
-  return 'en';
+  const primary = (navigator.language ?? '').toLowerCase().split(/[-_]/)[0];
+  const matched = LANGUAGES.find((item) => item.code === primary);
+  return matched ? matched.code : DEFAULT_LANGUAGE;
 }
 
 export default function App() {
@@ -111,8 +142,8 @@ export default function App() {
         if (routeRef.current !== 'privacy') {
           returnRouteRef.current = routeRef.current;
         }
-        runScreenTransition('forward', () => {
-          setTransitionDir('forward');
+        runScreenTransition('sheet-in', () => {
+          setTransitionDir('sheet-in');
           setRoute('privacy');
         });
       } else if (routeRef.current === 'privacy') {
@@ -122,8 +153,8 @@ export default function App() {
               ? 'home'
               : 'wizard'
             : returnRouteRef.current;
-        runScreenTransition('back', () => {
-          setTransitionDir('back');
+        runScreenTransition('sheet-out', () => {
+          setTransitionDir('sheet-out');
           setRoute(target);
         });
       }
@@ -179,7 +210,9 @@ export default function App() {
 
   const handleStartTimer = () => {
     unlockAudio();
-    navigateTo('cycle', 'forward');
+    captureIrisOrigin();
+    document.documentElement.style.setProperty('--vt-timer-glow', 'rgba(234, 179, 8, 0.22)');
+    navigateTo('cycle', 'iris-in');
   };
 
   if (!splashDone) {
@@ -201,7 +234,7 @@ export default function App() {
       );
       break;
     case 'cycle':
-      screen = <CycleSessionScreen onExit={() => navigateTo('home', 'back')} />;
+      screen = <CycleSessionScreen onExit={() => navigateTo('home', 'iris-out')} />;
       break;
     case 'privacy':
       screen = (
@@ -213,7 +246,7 @@ export default function App() {
                   ? 'home'
                   : 'wizard'
                 : returnRouteRef.current,
-              'back',
+              'sheet-out',
             )
           }
         />
@@ -238,7 +271,7 @@ export default function App() {
         hideFooter={route === 'wizard' || route === 'cycle' || route === 'privacy'}
         showAmbientGlow={route !== 'cycle'}
         scrollResetKey={route}
-        onOpenLegal={() => navigateTo('privacy', 'forward')}
+        onOpenLegal={() => navigateTo('privacy', 'sheet-in')}
         onOpenFeedback={() => {
           setFeedbackAutoOpened(false);
           setActiveSheet('feedback');
@@ -252,7 +285,7 @@ export default function App() {
         open={activeSheet === 'settings'}
         onClose={() => setActiveSheet('none')}
         onFullReset={() => navigateTo('wizard', 'back')}
-        onOpenPrivacy={() => navigateTo('privacy', 'forward')}
+        onOpenPrivacy={() => navigateTo('privacy', 'sheet-in')}
       />
       <ReconfigureSheet
         open={activeSheet === 'reconfigure'}

@@ -1,4 +1,19 @@
-export type Language = 'en' | 'ca' | 'es' | 'fr' | 'de';
+export type Language =
+  | 'en'
+  | 'ca'
+  | 'es'
+  | 'eu'
+  | 'gl'
+  | 'fr'
+  | 'de'
+  | 'pt'
+  | 'it'
+  | 'nl'
+  | 'pl'
+  | 'zh'
+  | 'ja'
+  | 'ko'
+  | 'hi';
 
 export type PositionKind = 'sitting' | 'lying-right' | 'rest' | 'lying-left' | 'long-rest';
 

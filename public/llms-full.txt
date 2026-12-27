@@ -2,7 +2,7 @@
 
 > Lightweight, offline-first PWA interval timer for Brandt-Daroff-type exercises. Strictly a general-purpose interval timer — NOT a medical app or medical device.
 
-Canonical URL: https://alcoceba.github.io/brandt-daroff-lite/
+Canonical URL: https://brandtdaroff.app/
 Repository: https://github.com/alcoceba/brandt-daroff-lite
 License: CC-BY-NC-4.0
 
@@ -33,13 +33,23 @@ Each run repeats a configurable number of cycles (default: **5 cycles**, range: 
 
 ## 3. Internationalization
 
-Available in 5 languages (auto-detected from browser locale on first launch, changeable anytime):
+Available in 15 languages (auto-detected from browser locale on first launch, changeable anytime via searchable language drawer):
 
 - English (`en`)
 - Català (`ca`)
-- Español (`es`)
+- Castellano (`es`)
+- Euskara (`eu`)
+- Galego (`gl`)
 - Français (`fr`)
 - Deutsch (`de`)
+- Português (`pt`)
+- Italiano (`it`)
+- Nederlands (`nl`)
+- Polski (`pl`)
+- 中文 (`zh`)
+- 日本語 (`ja`)
+- 한국어 (`ko`)
+- हिन्दी (`hi`)
 
 ## 4. Offline PWA & Installation
 

@@ -32,7 +32,9 @@ export const LanguageSheet = memo(function LanguageSheet({
     if (!q) return LANGUAGES;
     return LANGUAGES.filter(
       (item) =>
-        item.label.toLowerCase().includes(q) || item.code.toLowerCase().includes(q),
+        item.label.toLowerCase().includes(q) ||
+        item.code.toLowerCase().includes(q) ||
+        item.searchTerms.toLowerCase().includes(q),
     );
   }, [query]);
 

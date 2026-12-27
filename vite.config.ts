@@ -5,14 +5,14 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const siteUrl = env.VITE_SITE_URL || process.env.VITE_SITE_URL || 'https://alcoceba.github.io/brandt-daroff-lite';
+  const siteUrl = env.VITE_SITE_URL || process.env.VITE_SITE_URL || 'https://brandtdaroff.app';
   let basePath = '/';
   try {
     const url = new URL(siteUrl);
     const pathname = url.pathname.replace(/\/+$/, '');
     basePath = pathname ? `${pathname}/` : '/';
   } catch {
-    basePath = '/brandt-daroff-lite/';
+    basePath = '/';
   }
 
   return {
@@ -54,7 +54,7 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,ico,png,webmanifest}'],
-          globIgnores: ['og-image.png'],
+          globIgnores: ['og-image.png', 'CNAME'],
         },
       }),
     ],

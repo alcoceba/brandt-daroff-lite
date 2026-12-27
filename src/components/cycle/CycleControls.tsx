@@ -90,7 +90,7 @@ export const CycleControls = memo(function CycleControls({
   }
 
   return (
-    <div className="relative z-10 mt-2 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
+    <div className="animate-controls-in relative z-10 mt-2 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
       <Button
         variant={theme.secondary}
         size="md"

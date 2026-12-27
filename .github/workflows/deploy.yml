@@ -32,7 +32,7 @@ jobs:
 
       - name: Build
         env:
-          VITE_SITE_URL: https://alcoceba.github.io/brandt-daroff-lite
+          VITE_SITE_URL: https://brandtdaroff.app
         run: npm run build
 
       - name: Setup Pages

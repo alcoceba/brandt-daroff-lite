@@ -20,6 +20,12 @@ describe('LanguageSheet', () => {
     fireEvent.click(screen.getByRole('button', { name: /Deutsch/i }));
     expect(onSelect).toHaveBeenCalledWith('de');
     expect(onClose).toHaveBeenCalledTimes(1);
+
+    fireEvent.change(search, { target: { value: 'basque' } });
+    expect(screen.getByRole('button', { name: /Euskara/i })).toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'gallego' } });
+    expect(screen.getByRole('button', { name: /Galego/i })).toBeInTheDocument();
   });
 
   it('shows empty state when no language matches', () => {
