@@ -19,13 +19,12 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
   const savePausedSession = useTreatmentStore((s) => s.savePausedSession);
   const clearPausedSession = useTreatmentStore((s) => s.clearPausedSession);
 
-  const initialPausedRef = useRef(useTreatmentStore.getState().pausedSession);
-  const validInitialPaused =
-    initialPausedRef.current &&
-    initialPausedRef.current.cycleIndex < config.cyclesPerSession &&
-    initialPausedRef.current.positionIndex < POSITIONS.length
-      ? initialPausedRef.current
+  const [validInitialPaused] = useState(() => {
+    const p = useTreatmentStore.getState().pausedSession;
+    return p && p.cycleIndex < config.cyclesPerSession && p.positionIndex < POSITIONS.length
+      ? p
       : null;
+  });
 
   const [cycleIndex, setCycleIndex] = useState(validInitialPaused?.cycleIndex ?? 0);
   const [positionIndex, setPositionIndex] = useState(validInitialPaused?.positionIndex ?? 0);
@@ -39,10 +38,16 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
       : null,
   );
   const elapsedBeforeRunRef = useRef(validInitialPaused?.elapsedSeconds ?? 0);
-  const activeRunStartRef = useRef<number | null>(validInitialPaused ? null : performance.now());
+  const activeRunStartRef = useRef<number | null>(null);
   const completedDurationRef = useRef<number | null>(null);
   const { secondsRemaining, isRunning, start, setPaused, resume, pause, stop, halt, setOnComplete, getRemaining } =
     useCountdown();
+
+  useEffect(() => {
+    if (!validInitialPaused && activeRunStartRef.current === null) {
+      activeRunStartRef.current = performance.now();
+    }
+  }, [validInitialPaused]);
 
   const position: PositionDef = POSITIONS[positionIndex];
   const isTransition = position.durationKind === 'transition';
@@ -61,10 +66,10 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
   }, []);
 
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
-  const schedulerRef = useRef<CueScheduler | null>(null);
-  if (!schedulerRef.current) schedulerRef.current = createCueScheduler();
-  const scheduler = schedulerRef.current;
+  useEffect(() => {
+    settingsRef.current = settings;
+  }, [settings]);
+  const [scheduler] = useState<CueScheduler>(() => createCueScheduler());
   const timelineRef = useRef<TimelineEvent[]>([]);
 
   useWakeLock(!showCompletion);
@@ -142,7 +147,9 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
   }, [showCompletion, positionIndex, cycleIndex, config, finishSession]);
 
   const advanceRef = useRef(advance);
-  advanceRef.current = advance;
+  useLayoutEffect(() => {
+    advanceRef.current = advance;
+  }, [advance]);
 
   useEffect(() => {
     setOnComplete(() => advanceRef.current());
@@ -168,15 +175,15 @@ export function useCycleSession({ onExit }: UseCycleSessionParams) {
     const isRestPosition = kind === 'rest' || kind === 'long-rest';
     timelineRef.current = buildStepTimeline(duration, isRestPosition);
     const currentStepKey = `${cycleIndex}:${positionIndex}`;
-    if (restoredStepKeyRef.current === currentStepKey && initialPausedRef.current) {
-      const restoredRemaining = Math.min(Math.max(initialPausedRef.current.secondsRemaining, 1), duration);
+    if (restoredStepKeyRef.current === currentStepKey && validInitialPaused) {
+      const restoredRemaining = Math.min(Math.max(validInitialPaused.secondsRemaining, 1), duration);
       setPaused(restoredRemaining);
       return;
     }
     triggerCue(kind === 'long-rest' ? 'longRest' : kind === 'rest' ? 'sit' : 'lie', settingsRef.current);
     start(duration);
     scheduler.scheduleRemaining(timelineRef.current, duration, settingsRef.current);
-  }, [cycleIndex, positionIndex, position.kind, isTransition, duration, start, setPaused, showCompletion, scheduler]);
+  }, [cycleIndex, positionIndex, position.kind, isTransition, duration, start, setPaused, showCompletion, scheduler, validInitialPaused]);
 
   useEffect(() => {
     if (!isRunning || isTransition || showCompletion) {

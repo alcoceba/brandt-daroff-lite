@@ -25,24 +25,27 @@ export function useCountdown(): CountdownControls {
     onCompleteRef.current = cb;
   }, []);
 
-  const tick = useCallback(() => {
-    if (endRef.current === null) return;
-    const remaining = (endRef.current - performance.now()) / 1000;
-    if (remaining <= 0) {
-      remainingRef.current = 0;
-      setSecondsRemaining(0);
-      setIsRunning(false);
-      endRef.current = null;
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
+  const scheduleTick = useCallback(() => {
+    const step = () => {
+      if (endRef.current === null) return;
+      const remaining = (endRef.current - performance.now()) / 1000;
+      if (remaining <= 0) {
+        remainingRef.current = 0;
+        setSecondsRemaining(0);
+        setIsRunning(false);
+        endRef.current = null;
+        if (rafRef.current) {
+          cancelAnimationFrame(rafRef.current);
+          rafRef.current = null;
+        }
+        onCompleteRef.current?.();
+        return;
       }
-      onCompleteRef.current?.();
-      return;
-    }
-    remainingRef.current = remaining;
-    setSecondsRemaining(remaining);
-    rafRef.current = requestAnimationFrame(tick);
+      remainingRef.current = remaining;
+      setSecondsRemaining(remaining);
+      rafRef.current = requestAnimationFrame(step);
+    };
+    rafRef.current = requestAnimationFrame(step);
   }, []);
 
   const start = useCallback(
@@ -52,9 +55,9 @@ export function useCountdown(): CountdownControls {
       setSecondsRemaining(durationSec);
       endRef.current = performance.now() + durationSec * 1000;
       setIsRunning(true);
-      rafRef.current = requestAnimationFrame(tick);
+      scheduleTick();
     },
-    [tick],
+    [scheduleTick],
   );
 
   const setPaused = useCallback((remainingSec: number) => {
@@ -73,8 +76,8 @@ export function useCountdown(): CountdownControls {
     if (endRef.current !== null) return;
     endRef.current = performance.now() + remainingRef.current * 1000;
     setIsRunning(true);
-    rafRef.current = requestAnimationFrame(tick);
-  }, [tick]);
+    scheduleTick();
+  }, [scheduleTick]);
 
   const pause = useCallback(() => {
     if (rafRef.current) {

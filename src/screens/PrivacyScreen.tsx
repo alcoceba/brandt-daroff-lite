@@ -2,13 +2,13 @@ import { memo } from 'react';
 import {
   BarChart3,
   FileText,
-  Github,
   Lock,
   MessageSquareHeart,
   Scale,
   ShieldAlert,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { GitHubIcon } from '@/components/core/GitHubIcon';
 import { ScreenHeader } from '@/components/core/ScreenHeader';
 import { SurfaceCard } from '@/components/core/SurfaceCard';
 import { StoragePrivacyNotice } from '@/components/core/StoragePrivacyNotice';
@@ -86,7 +86,7 @@ export const PrivacyScreen = memo(function PrivacyScreen({ onBack }: PrivacyScre
               rel="noopener noreferrer"
               className="btn-rim-slate inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-slate-200 hover:text-white active:scale-95 sm:text-sm"
             >
-              <Github size={15} />
+              <GitHubIcon size={15} />
               <span>{t('legal.githubLink')}</span>
             </a>
           </div>

@@ -61,17 +61,24 @@ export const SettingsSheet = memo(function SettingsSheet({
 
   const [resetOpen, setResetOpen] = useState(false);
   const [childSheet, setChildSheet] = useState<ChildSheet>('none');
+  const [prevOpen, setPrevOpen] = useState(open);
   const cancelDemoRef = useRef<(() => void) | null>(null);
+
+  if (prevOpen !== open) {
+    setPrevOpen(open);
+    if (!open) {
+      setChildSheet('none');
+      setResetOpen(false);
+    }
+  }
 
   useEffect(() => () => {
     if (cancelDemoRef.current) cancelDemoRef.current();
   }, []);
 
   useEffect(() => {
-    if (!open) {
-      if (cancelDemoRef.current) cancelDemoRef.current();
-      setChildSheet('none');
-      setResetOpen(false);
+    if (!open && cancelDemoRef.current) {
+      cancelDemoRef.current();
     }
   }, [open]);
 

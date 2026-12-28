@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Github, MessageSquareHeart } from 'lucide-react';
+import { MessageSquareHeart } from 'lucide-react';
 import { AmbientGlow } from '@/components/core/AmbientGlow';
 import { BACKDROP_ELEMENT_ID } from '@/components/core/BackdropPortal';
+import { GitHubIcon } from '@/components/core/GitHubIcon';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -91,7 +92,7 @@ function GlobalFooter({
           className="flex items-center gap-1 text-slate-400 transition-colors hover:text-white"
           title={t('footer.github')}
         >
-          <Github size={14} />
+          <GitHubIcon size={14} />
           {t('footer.github')}
         </a>
       </div>

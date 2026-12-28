@@ -110,13 +110,16 @@ export default function App() {
     initialPrivacy ? 'privacy' : onboardingComplete ? 'home' : 'wizard',
   );
   const routeRef = useRef<Route>(route);
-  routeRef.current = route;
   const returnRouteRef = useRef<Route>(onboardingComplete ? 'home' : 'wizard');
   const [transitionDir, setTransitionDir] = useState<TransitionDirection>('fade');
   const [activeSheet, setActiveSheet] = useState<ActiveSheet>('none');
   const [feedbackAutoOpened, setFeedbackAutoOpened] = useState(false);
   const isFirstRoute = useRef(true);
   const feedbackCheckedRef = useRef(false);
+
+  useEffect(() => {
+    routeRef.current = route;
+  }, [route]);
 
   const navigateTo = (next: Route, direction: TransitionDirection = 'forward') => {
     setActiveSheet('none');
@@ -178,25 +181,23 @@ export default function App() {
       runScreenTransition('fade', () => {
         setTransitionDir('fade');
         setSplashDone(true);
+        if (routeRef.current === 'home' && onboardingComplete && !feedbackCheckedRef.current) {
+          feedbackCheckedRef.current = true;
+          const nextFeedback = useTreatmentStore.getState().incrementFeedbackOpenCount();
+          if (shouldAutoOpenFeedback(nextFeedback)) {
+            setFeedbackAutoOpened(true);
+            setActiveSheet('feedback');
+          }
+        }
       });
     }, 1200);
     return () => clearTimeout(timer);
-  }, [splashDone]);
+  }, [splashDone, onboardingComplete]);
 
   useEffect(() => {
     void i18n.changeLanguage(language);
     document.documentElement.lang = language;
   }, [language]);
-
-  useEffect(() => {
-    if (!splashDone || route !== 'home' || !onboardingComplete || feedbackCheckedRef.current) return;
-    feedbackCheckedRef.current = true;
-    const nextFeedback = useTreatmentStore.getState().incrementFeedbackOpenCount();
-    if (shouldAutoOpenFeedback(nextFeedback)) {
-      setFeedbackAutoOpened(true);
-      setActiveSheet('feedback');
-    }
-  }, [splashDone, route, onboardingComplete]);
 
   useEffect(() => {
     if (!splashDone) return;
