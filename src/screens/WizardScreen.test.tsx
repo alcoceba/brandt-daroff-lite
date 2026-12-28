@@ -39,4 +39,17 @@ describe('WizardScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'common.cancel' }));
     expect(screen.queryByRole('dialog', { name: 'language.title' })).not.toBeInTheDocument();
   });
+
+  it('opens theme sheet from intro screen and updates selected theme', () => {
+    render(<WizardScreen onDone={onDone} detectedLanguage="en" />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'theme.title' }));
+    expect(screen.getByRole('dialog', { name: 'theme.title' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'theme.emerald' }));
+    expect(useTreatmentStore.getState().theme).toBe('emerald');
+
+    fireEvent.click(screen.getByRole('button', { name: 'common.cancel' }));
+    expect(screen.queryByRole('dialog', { name: 'theme.title' })).not.toBeInTheDocument();
+  });
 });

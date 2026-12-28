@@ -1,11 +1,13 @@
 import { memo, useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown, Globe, Lock, ShieldAlert } from 'lucide-react';
+import { ArrowRight, ChevronDown, Globe, Lock, Palette, ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import i18n from '@/i18n';
 import type { Language } from '@/types';
 import { LANGUAGES } from '@/constants/languages';
+import { THEMES } from '@/constants/themes';
 import { useTreatmentStore } from '@/store/useTreatmentStore';
 import { LanguageSheet } from '@/components/sheets/LanguageSheet';
+import { ThemeSheet } from '@/components/sheets/ThemeSheet';
 import { Logo } from '@/components/core/Logo';
 import { Button } from '@/components/core/Button';
 import { SurfaceCard } from '@/components/core/SurfaceCard';
@@ -15,6 +17,8 @@ interface WizardScreenProps {
   detectedLanguage?: Language;
 }
 
+type ActiveSheet = 'none' | 'language' | 'theme';
+
 export const WizardScreen = memo(function WizardScreen({
   onDone,
   detectedLanguage,
@@ -23,11 +27,13 @@ export const WizardScreen = memo(function WizardScreen({
   const completeOnboarding = useTreatmentStore((s) => s.completeOnboarding);
   const storedLanguage = useTreatmentStore((s) => s.language);
   const setLanguage = useTreatmentStore((s) => s.setLanguage);
+  const theme = useTreatmentStore((s) => s.theme);
+  const setTheme = useTreatmentStore((s) => s.setTheme);
 
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(
     detectedLanguage ?? storedLanguage,
   );
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [activeSheet, setActiveSheet] = useState<ActiveSheet>('none');
 
   useEffect(() => {
     const initial = detectedLanguage ?? storedLanguage;
@@ -48,6 +54,7 @@ export const WizardScreen = memo(function WizardScreen({
   };
 
   const activeLang = LANGUAGES.find((l) => l.code === selectedLanguage);
+  const activeTheme = THEMES.find((item) => item.id === theme);
 
   return (
     <>
@@ -90,27 +97,47 @@ export const WizardScreen = memo(function WizardScreen({
           </div>
         </div>
 
-        <div className="flex shrink-0 justify-center">
+        <div className="flex shrink-0 flex-wrap items-center justify-center gap-2.5">
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => setSheetOpen(true)}
+            onClick={() => setActiveSheet('language')}
             aria-label={t('language.title')}
             aria-haspopup="dialog"
-            aria-expanded={sheetOpen}
+            aria-expanded={activeSheet === 'language'}
           >
             <Globe size={15} className="text-brand-400 light:text-brand-600" />
             <span>{activeLang?.label ?? selectedLanguage.toUpperCase()}</span>
+            <ChevronDown size={14} className="text-slate-400 light:text-slate-500" />
+          </Button>
+
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => setActiveSheet('theme')}
+            aria-label={t('theme.title')}
+            aria-haspopup="dialog"
+            aria-expanded={activeSheet === 'theme'}
+          >
+            <Palette size={15} className="text-violet-400 light:text-violet-600" />
+            <span>{activeTheme ? t(activeTheme.labelKey) : t('theme.title')}</span>
             <ChevronDown size={14} className="text-slate-400 light:text-slate-500" />
           </Button>
         </div>
       </div>
 
       <LanguageSheet
-        open={sheetOpen}
+        open={activeSheet === 'language'}
         currentLanguage={selectedLanguage}
         onSelect={applyLanguage}
-        onClose={() => setSheetOpen(false)}
+        onClose={() => setActiveSheet('none')}
+      />
+
+      <ThemeSheet
+        open={activeSheet === 'theme'}
+        currentTheme={theme}
+        onSelect={setTheme}
+        onClose={() => setActiveSheet('none')}
       />
     </>
   );
