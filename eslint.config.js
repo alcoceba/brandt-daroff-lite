@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'node_modules', 'packages', 'coverage', 'playwright-report', 'test-results'],
+    ignores: ['dist', 'storybook-static', 'node_modules', 'packages', 'coverage', 'playwright-report', 'test-results'],
   },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -23,6 +23,12 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    files: ['**/*.stories.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
     },
   },
 );

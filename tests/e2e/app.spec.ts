@@ -134,7 +134,6 @@ test.describe('Brandt-Daroff Timer E2E', () => {
     await page.getByRole('button', { name: 'Reprendre' }).click();
     await expect(page.getByRole('button', { name: 'Pausar' })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Més accions' }).click();
     await page.getByRole('button', { name: 'Silenciar so' }).click();
     await expect(page.getByRole('button', { name: 'Activar so' })).toBeVisible();
     await page.getByRole('button', { name: 'Reiniciar' }).click();
@@ -390,5 +389,40 @@ test.describe('Brandt-Daroff Timer E2E', () => {
         return box ? box.y + box.height : Number.POSITIVE_INFINITY;
       })
       .toBeLessThanOrEqual(667);
+  });
+
+  test('selects a theme from settings, applies it live, and persists across reload', async ({
+    page,
+  }) => {
+    await seedOnboardedState(page);
+    await page.goto('./');
+
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'indigo', { timeout: 5000 });
+
+    await page.getByRole('button', { name: 'Configuració' }).click();
+    const settingsDialog = page.getByRole('dialog', { name: 'Configuració' });
+    await settingsDialog.getByRole('button', { name: /Tema/i }).click();
+
+    const themeDialog = page.getByRole('dialog', { name: 'Tria el tema' });
+    await expect(themeDialog).toBeVisible();
+    await themeDialog.getByRole('button', { name: 'Maragda' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'emerald');
+    await expect(page.locator('html')).toHaveAttribute('data-theme-mode', 'dark');
+
+    await themeDialog.getByRole('button', { name: 'Clar' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).toHaveAttribute('data-theme-mode', 'light');
+    await expect(themeDialog.getByRole('button', { name: 'Clar' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    await themeDialog.getByRole('button', { name: 'Cancel·lar' }).click();
+    await expect(themeDialog).toBeHidden();
+    await expect(settingsDialog.getByText('Clar')).toBeVisible();
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light', { timeout: 5000 });
+    await expect(page.locator('html')).toHaveAttribute('data-theme-mode', 'light');
   });
 });

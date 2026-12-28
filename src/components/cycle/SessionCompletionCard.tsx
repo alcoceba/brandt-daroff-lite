@@ -109,27 +109,27 @@ export const SessionCompletionCard = memo(function SessionCompletionCard({
             aria-hidden="true"
             className="pointer-events-none absolute -inset-4 rounded-full bg-brand-500/25 blur-2xl animate-aura-pulse"
           />
-          <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-4 border-brand-500/90 bg-slate-950/60 shadow-2xl backdrop-blur-md animate-breathe-brand">
-            <Check className="h-14 w-14 text-brand-400" strokeWidth={2.5} />
+          <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-4 border-brand-500/90 bg-slate-950/60 shadow-2xl backdrop-blur-md animate-breathe-brand light:bg-white/90">
+            <Check className="h-14 w-14 text-brand-400 light:text-brand-600" strokeWidth={2.5} />
           </div>
         </div>
 
         <div className="max-w-xs sm:max-w-sm">
-          <h2 className="text-3xl font-extrabold tracking-tight text-white">
+          <h2 className="text-3xl font-extrabold tracking-tight text-white light:text-slate-900">
             {t('cycle.completionTitle')}
           </h2>
-          <p className="mt-2 text-base text-slate-300">{t('cycle.completionBody')}</p>
+          <p className="mt-2 text-base text-slate-300 light:text-slate-600">{t('cycle.completionBody')}</p>
         </div>
 
-        <div className="inline-flex items-center gap-4 rounded-full border border-brand-500/30 bg-gradient-to-r from-brand-500/15 via-slate-900/65 to-slate-900/65 px-6 py-3.5 shadow-lg backdrop-blur-md">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-400">
+        <div className="inline-flex items-center gap-4 rounded-full border border-brand-500/30 bg-gradient-to-r from-brand-500/15 via-slate-900/65 to-slate-900/65 px-6 py-3.5 shadow-lg backdrop-blur-md light:border-brand-600/30 light:from-brand-500/15 light:via-white/85 light:to-white/85">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-400 light:text-brand-700">
             <Clock size={20} />
           </span>
           <div className="pr-2 text-left">
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 light:text-slate-600">
               {t('cycle.timeInvested')}
             </span>
-            <p className="text-2xl font-extrabold leading-tight tabular-nums text-white sm:text-3xl">
+            <p className="text-2xl font-extrabold leading-tight tabular-nums text-white light:text-slate-900 sm:text-3xl">
               {timeLabel}
             </p>
           </div>

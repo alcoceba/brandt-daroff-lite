@@ -10,10 +10,10 @@ const SURFACE_CLASS: Record<SurfaceTone, string> = {
 };
 
 const ICON_BADGE_CLASS: Record<SurfaceTone, string> = {
-  amber: 'border-amber-400/30 bg-amber-500/15 text-amber-400',
-  red: 'border-red-400/30 bg-red-500/15 text-red-400',
-  green: 'border-brand-400/30 bg-brand-500/15 text-brand-400',
-  slate: 'border-sky-400/30 bg-sky-500/15 text-sky-400',
+  amber: 'border-amber-400/30 bg-amber-500/15 text-amber-400 light:border-amber-500/35 light:text-amber-700',
+  red: 'border-red-400/30 bg-red-500/15 text-red-400 light:border-red-500/35 light:text-red-700',
+  green: 'border-brand-400/30 bg-brand-500/15 text-brand-400 light:border-brand-600/35 light:text-brand-700',
+  slate: 'border-sky-400/30 bg-sky-500/15 text-sky-400 light:border-sky-500/35 light:text-sky-700',
 };
 
 interface SurfaceCardProps {
@@ -46,7 +46,7 @@ export const SurfaceCard = memo(function SurfaceCard({
               {icon}
             </span>
           )}
-          {title && <Heading className="text-base font-bold text-white">{title}</Heading>}
+          {title && <Heading className="text-base font-bold text-white light:text-slate-900">{title}</Heading>}
         </div>
       )}
       {children}

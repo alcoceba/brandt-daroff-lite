@@ -104,7 +104,6 @@ export const CycleSessionScreen = memo(function CycleSessionScreen({ onExit }: C
         onReset={() => setDialog('reset')}
         soundEnabled={soundEnabled}
         onToggleSound={handleToggleSound}
-        moreActionsLabel={t('cycle.moreActions')}
         muteLabel={t('cycle.mute')}
         unmuteLabel={t('cycle.unmute')}
         resetLabel={t('cycle.resetProcess')}

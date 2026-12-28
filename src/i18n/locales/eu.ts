@@ -77,6 +77,7 @@ export const eu: TranslationSchema = {
   settings: {
     title: 'Ezarpenak',
     language: 'Hizkuntza',
+    theme: 'Gaia',
     feedback: 'Abisuak',
     manage: 'Kudeaketa',
     sound: 'Soinua',
@@ -85,6 +86,18 @@ export const eu: TranslationSchema = {
     sendFeedback: 'Iritzia',
     installApp: 'Gehitu hasierako pantailara',
     legal: 'Lege-oharra eta pribatutasuna',
+  },
+  theme: {
+    title: 'Aukeratu gaia',
+    subtitle: 'Pertsonalizatu aplikazioaren atzeko planoa eta giroa.',
+    indigo: 'Indigoa',
+    emerald: 'Esmeralda',
+    ocean: 'Ozeanoa',
+    amber: 'Anbarra',
+    purple: 'Morea',
+    neutral: 'Neutroa',
+    light: 'Argia',
+    sand: 'Harea',
   },
   install: {
     title: 'Izan ezazu beti eskura',

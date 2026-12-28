@@ -48,9 +48,11 @@ const PHASE_SPECS: Record<PhaseKey, PhaseSpec> = {
     max: 120,
     step: 5,
     presets: [15, 30, 45, 60],
-    badgeClass: 'text-brand-400',
-    stageClass: 'border-brand-500/30 bg-gradient-to-b from-brand-500/10 to-slate-900/60',
-    presetActiveClass: 'border-brand-400 bg-brand-500/20 text-white',
+    badgeClass: 'text-brand-400 light:text-brand-700',
+    stageClass:
+      'border-brand-500/30 bg-gradient-to-b from-brand-500/10 to-slate-900/60 light:border-brand-600/55 light:bg-white light:from-white light:to-white light:shadow-sm',
+    presetActiveClass:
+      'border-brand-400 bg-brand-500/20 text-white light:border-brand-700 light:bg-brand-700 light:text-white',
   },
   restBetweenPositions: {
     key: 'restBetweenPositions',
@@ -60,9 +62,11 @@ const PHASE_SPECS: Record<PhaseKey, PhaseSpec> = {
     max: 120,
     step: 5,
     presets: [0, 15, 30, 45],
-    badgeClass: 'text-amber-400',
-    stageClass: 'border-amber-400/30 bg-gradient-to-b from-amber-500/10 to-slate-900/60',
-    presetActiveClass: 'border-amber-400 bg-amber-500/20 text-white',
+    badgeClass: 'text-amber-400 light:text-amber-800',
+    stageClass:
+      'border-amber-400/30 bg-gradient-to-b from-amber-500/10 to-slate-900/60 light:border-amber-600/55 light:bg-white light:from-white light:to-white light:shadow-sm',
+    presetActiveClass:
+      'border-amber-400 bg-amber-500/20 text-white light:border-amber-700 light:bg-amber-600 light:text-white',
   },
   restBetweenCycles: {
     key: 'restBetweenCycles',
@@ -72,9 +76,11 @@ const PHASE_SPECS: Record<PhaseKey, PhaseSpec> = {
     max: 600,
     step: 15,
     presets: [60, 120, 180, 300],
-    badgeClass: 'text-rose-400',
-    stageClass: 'border-rose-400/30 bg-gradient-to-b from-rose-500/10 to-slate-900/60',
-    presetActiveClass: 'border-rose-400 bg-rose-500/20 text-white',
+    badgeClass: 'text-rose-400 light:text-rose-800',
+    stageClass:
+      'border-rose-400/30 bg-gradient-to-b from-rose-500/10 to-slate-900/60 light:border-rose-600/55 light:bg-white light:from-white light:to-white light:shadow-sm',
+    presetActiveClass:
+      'border-rose-400 bg-rose-500/20 text-white light:border-rose-700 light:bg-rose-600 light:text-white',
   },
 };
 
@@ -133,10 +139,10 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
       phaseKey: 'positionDuration' as PhaseKey,
       value: formatCompactDuration(values.positionDuration),
       label: t('home.stepRight'),
-      icon: <ArrowRight size={16} className="text-brand-400" strokeWidth={2.2} />,
-      baseClass: 'border-brand-500/30 bg-gradient-to-b from-brand-500/15 to-slate-900/50',
-      activeRing: 'ring-2 ring-brand-400 border-brand-400 shadow-lg shadow-brand-500/20',
-      barClass: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.55)]',
+      icon: <ArrowRight size={16} className="text-brand-400 light:text-brand-700" strokeWidth={2.2} />,
+      baseClass: 'border-brand-500/30 bg-gradient-to-b from-brand-500/15 to-slate-900/50 light:border-brand-600/50 light:from-brand-500/10 light:to-white light:shadow-sm',
+      activeRing: 'ring-2 ring-brand-400 border-brand-400 shadow-lg shadow-brand-500/20 light:ring-brand-700 light:border-brand-700',
+      barClass: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.55)] light:bg-brand-700 light:shadow-none',
       weight: Math.max(values.positionDuration, 10),
     },
     {
@@ -144,10 +150,10 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
       phaseKey: 'restBetweenPositions' as PhaseKey,
       value: formatCompactDuration(values.restBetweenPositions),
       label: t('home.stepRest'),
-      icon: <Coffee size={16} className="text-amber-400" strokeWidth={2} />,
-      baseClass: 'border-amber-400/30 bg-gradient-to-b from-amber-500/15 to-slate-900/50',
-      activeRing: 'ring-2 ring-amber-400 border-amber-400 shadow-lg shadow-amber-500/20',
-      barClass: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.55)]',
+      icon: <Coffee size={16} className="text-amber-400 light:text-amber-700" strokeWidth={2} />,
+      baseClass: 'border-amber-400/30 bg-gradient-to-b from-amber-500/15 to-slate-900/50 light:border-amber-600/55 light:from-amber-500/10 light:to-white light:shadow-sm',
+      activeRing: 'ring-2 ring-amber-400 border-amber-400 shadow-lg shadow-amber-500/20 light:ring-amber-700 light:border-amber-700',
+      barClass: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.55)] light:bg-amber-600 light:shadow-none',
       weight: Math.max(values.restBetweenPositions, 8),
     },
     {
@@ -155,10 +161,10 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
       phaseKey: 'positionDuration' as PhaseKey,
       value: formatCompactDuration(values.positionDuration),
       label: t('home.stepLeft'),
-      icon: <ArrowLeft size={16} className="text-brand-400" strokeWidth={2.2} />,
-      baseClass: 'border-brand-500/30 bg-gradient-to-b from-brand-500/15 to-slate-900/50',
-      activeRing: 'ring-2 ring-brand-400 border-brand-400 shadow-lg shadow-brand-500/20',
-      barClass: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.55)]',
+      icon: <ArrowLeft size={16} className="text-brand-400 light:text-brand-700" strokeWidth={2.2} />,
+      baseClass: 'border-brand-500/30 bg-gradient-to-b from-brand-500/15 to-slate-900/50 light:border-brand-600/50 light:from-brand-500/10 light:to-white light:shadow-sm',
+      activeRing: 'ring-2 ring-brand-400 border-brand-400 shadow-lg shadow-brand-500/20 light:ring-brand-700 light:border-brand-700',
+      barClass: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.55)] light:bg-brand-700 light:shadow-none',
       weight: Math.max(values.positionDuration, 10),
     },
     {
@@ -166,10 +172,10 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
       phaseKey: 'restBetweenCycles' as PhaseKey,
       value: formatCompactDuration(values.restBetweenCycles),
       label: t('home.stepLongRest'),
-      icon: <Coffee size={16} className="text-rose-400" strokeWidth={2} />,
-      baseClass: 'border-rose-400/30 bg-gradient-to-b from-rose-500/15 to-slate-900/50',
-      activeRing: 'ring-2 ring-rose-400 border-rose-400 shadow-lg shadow-rose-500/20',
-      barClass: 'bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.55)]',
+      icon: <Coffee size={16} className="text-rose-400 light:text-rose-700" strokeWidth={2} />,
+      baseClass: 'border-rose-400/30 bg-gradient-to-b from-rose-500/15 to-slate-900/50 light:border-rose-600/50 light:from-rose-500/10 light:to-white light:shadow-sm',
+      activeRing: 'ring-2 ring-rose-400 border-rose-400 shadow-lg shadow-rose-500/20 light:ring-rose-700 light:border-rose-700',
+      barClass: 'bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.55)] light:bg-rose-600 light:shadow-none',
       weight: Math.min(Math.max(values.restBetweenCycles, 8), 240),
     },
   ];
@@ -181,7 +187,7 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
       disabled={isDefault}
       aria-label={t('wizard.defaults')}
       title={t('wizard.defaults')}
-      className="btn-rim-slate flex h-9 w-9 items-center justify-center rounded-full text-slate-200 transition-all hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+      className="btn-rim-slate flex h-9 w-9 items-center justify-center rounded-full text-slate-200 transition-all hover:text-white light:text-slate-600 light:hover:text-slate-950 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
     >
       <RotateCcw size={15} />
     </button>
@@ -198,13 +204,13 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
       <div className="-mx-4 flex flex-col gap-2.5 overflow-y-auto px-4 pb-5 pt-1 sm:gap-3.5 sm:pb-6">
         <section aria-label={t('home.sequenceTitle')} className="flex flex-col gap-1.5 sm:gap-2">
           <div className="flex items-center justify-between gap-2 px-0.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 light:text-slate-700">
               {t('wizard.tapPhaseToEdit')}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/70 bg-slate-950/60 px-2.5 py-0.5 text-xs font-bold tabular-nums text-slate-100">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/70 bg-slate-950/60 px-2.5 py-0.5 text-xs font-bold tabular-nums text-slate-100 light:border-slate-400/60 light:bg-white light:text-slate-900">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-brand-400 shadow-[0_0_6px_rgba(74,222,128,0.85)]"
+                className="h-1.5 w-1.5 rounded-full bg-brand-400 shadow-[0_0_6px_rgba(74,222,128,0.85)] light:bg-brand-500"
               />
               {formatCompactDuration(estimatedSeconds)}
             </span>
@@ -220,14 +226,14 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
                   onClick={() => setSelectedPhase(tile.phaseKey)}
                   aria-pressed={isSelected}
                   className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl border px-1.5 py-2 text-center transition-all active:scale-[0.97] sm:gap-1 sm:py-2.5 ${tile.baseClass} ${
-                    isSelected ? tile.activeRing : 'opacity-80 hover:opacity-100'
+                    isSelected ? tile.activeRing : 'opacity-80 hover:opacity-100 light:opacity-95'
                   }`}
                 >
                   <span aria-hidden="true">{tile.icon}</span>
-                  <span className="text-sm font-extrabold leading-tight tabular-nums text-white">
+                  <span className="text-sm font-extrabold leading-tight tabular-nums text-white light:text-slate-950">
                     {tile.value}
                   </span>
-                  <span className="w-full truncate text-[10px] font-medium text-slate-300">
+                  <span className="w-full truncate text-[10px] font-medium text-slate-300 light:text-slate-700">
                     {tile.label}
                   </span>
                 </button>
@@ -243,7 +249,7 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
                   key={`${tile.id}-bar`}
                   style={{ flexGrow: tile.weight }}
                   className={`h-1.5 rounded-full transition-all duration-300 ${tile.barClass} ${
-                    isSelected ? 'opacity-100' : 'opacity-35'
+                    isSelected ? 'opacity-100' : 'opacity-35 light:opacity-50'
                   }`}
                 />
               );
@@ -273,7 +279,7 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
               <Minus size={20} />
             </Button>
 
-            <span className="text-3xl font-extrabold tracking-tight tabular-nums text-white sm:text-4xl">
+            <span className="text-3xl font-extrabold tracking-tight tabular-nums text-white light:text-slate-900 sm:text-4xl">
               {formatCompactDuration(activeValue)}
             </span>
 
@@ -303,7 +309,7 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
                   className={`flex min-h-[36px] items-center justify-center rounded-full border text-xs font-bold tabular-nums transition-all active:scale-95 sm:min-h-[38px] ${
                     active
                       ? activeSpec.presetActiveClass
-                      : 'border-slate-700/70 bg-slate-900/55 text-slate-300 hover:border-slate-500 hover:text-white'
+                      : 'border-slate-700/70 bg-slate-900/55 text-slate-300 hover:border-slate-500 hover:text-white light:border-slate-400/70 light:bg-slate-100 light:text-slate-900 light:hover:border-slate-500 light:hover:bg-slate-200/80'
                   }`}
                 >
                   {formatCompactDuration(preset)}
@@ -312,15 +318,15 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
             })}
           </div>
 
-          <p className="text-xs leading-snug text-slate-400 sm:leading-relaxed">{t(activeSpec.hintKey)}</p>
+          <p className="text-xs leading-snug text-slate-400 light:text-slate-700 sm:leading-relaxed">{t(activeSpec.hintKey)}</p>
         </section>
 
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-sky-400/25 bg-slate-900/55 px-3.5 py-1.5 sm:px-4 sm:py-2">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-sky-400/25 bg-slate-900/55 px-3.5 py-1.5 light:border-slate-400/50 light:bg-white light:shadow-sm sm:px-4 sm:py-2">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-400/15 text-sky-400">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-400/15 text-sky-400 light:text-sky-600">
               <Repeat size={17} />
             </span>
-            <span className="text-sm font-semibold text-white">
+            <span className="text-sm font-semibold text-white light:text-slate-900">
               {t('wizard.cyclesLabel')}
             </span>
           </div>
@@ -333,12 +339,12 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
               onClick={() =>
                 update('cyclesPerSession', clamp(values.cyclesPerSession - 1, CYCLES_MIN, CYCLES_MAX))
               }
-              className="btn-rim-slate flex h-10 w-10 items-center justify-center rounded-full text-white transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-rim-slate flex h-10 w-10 items-center justify-center rounded-full text-white transition-all light:text-slate-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Minus size={17} />
             </button>
 
-            <span className="w-7 text-center text-lg font-extrabold tabular-nums text-white">
+            <span className="w-7 text-center text-lg font-extrabold tabular-nums text-white light:text-slate-900">
               {values.cyclesPerSession}
             </span>
 
@@ -349,7 +355,7 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
               onClick={() =>
                 update('cyclesPerSession', clamp(values.cyclesPerSession + 1, CYCLES_MIN, CYCLES_MAX))
               }
-              className="btn-rim-slate flex h-10 w-10 items-center justify-center rounded-full text-white transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-rim-slate flex h-10 w-10 items-center justify-center rounded-full text-white transition-all light:text-slate-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus size={17} />
             </button>
@@ -363,7 +369,7 @@ export const ReconfigureSheet = memo(function ReconfigureSheet({
           onClick={handleSave}
           className="mt-0.5 shrink-0 sm:mt-1"
         >
-          <Check size={20} className="text-brand-400" />
+          <Check size={20} className="text-brand-400 light:text-brand-600" />
           {t('wizard.save')}
         </Button>
       </div>

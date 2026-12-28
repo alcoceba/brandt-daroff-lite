@@ -8,7 +8,6 @@ describe('CycleTopBar', () => {
     onReset: vi.fn(),
     soundEnabled: true,
     onToggleSound: vi.fn(),
-    moreActionsLabel: 'More actions',
     muteLabel: 'Mute',
     unmuteLabel: 'Unmute',
     resetLabel: 'Reset',
@@ -18,25 +17,23 @@ describe('CycleTopBar', () => {
     vi.clearAllMocks();
   });
 
-  it('toggles overflow menu and triggers reset, sound toggle, and back callbacks', () => {
+  it('always displays sound toggle and reset buttons and triggers callbacks', () => {
     const { rerender } = render(<CycleTopBar {...defaultProps} title="Timer" />);
 
     expect(screen.getByRole('heading', { name: 'Timer' })).toBeInTheDocument();
 
-    const moreBtn = screen.getByRole('button', { name: 'More actions' });
-    expect(moreBtn).toHaveAttribute('aria-expanded', 'false');
-
-    fireEvent.click(moreBtn);
-    expect(moreBtn).toHaveAttribute('aria-expanded', 'true');
+    const muteBtn = screen.getByRole('button', { name: 'Mute' });
+    expect(muteBtn).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(muteBtn);
+    expect(defaultProps.onToggleSound).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
     expect(defaultProps.onReset).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Mute' }));
-    expect(defaultProps.onToggleSound).toHaveBeenCalledTimes(1);
-
     rerender(<CycleTopBar {...defaultProps} soundEnabled={false} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Unmute' }));
+    const unmuteBtn = screen.getByRole('button', { name: 'Unmute' });
+    expect(unmuteBtn).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(unmuteBtn);
     expect(defaultProps.onToggleSound).toHaveBeenCalledTimes(2);
 
     fireEvent.click(screen.getByRole('button', { name: 'common.back' }));

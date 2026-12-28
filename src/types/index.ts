@@ -15,6 +15,10 @@ export type Language =
   | 'ko'
   | 'hi';
 
+export type ThemeMode = 'dark' | 'light';
+
+export type ThemeId = 'indigo' | 'emerald' | 'ocean' | 'amber' | 'purple' | 'neutral' | 'light' | 'sand';
+
 export type PositionKind = 'sitting' | 'lying-right' | 'rest' | 'lying-left' | 'long-rest';
 
 export type DurationKind = 'transition' | 'positionDuration' | 'restBetweenPositions' | 'restBetweenCycles';

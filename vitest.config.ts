@@ -18,6 +18,7 @@ export default defineConfig(async (env) => {
           include: ['src/**/*.{ts,tsx}'],
           exclude: [
             'src/**/*.test.{ts,tsx}',
+            'src/**/*.stories.{ts,tsx}',
             'src/setupTests.ts',
             'src/types/**',
             'src/main.tsx',

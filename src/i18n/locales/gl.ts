@@ -77,6 +77,7 @@ export const gl: TranslationSchema = {
   settings: {
     title: 'Axustes',
     language: 'Idioma',
+    theme: 'Tema',
     feedback: 'Avisos',
     manage: 'Xestión',
     sound: 'Son',
@@ -85,6 +86,18 @@ export const gl: TranslationSchema = {
     sendFeedback: 'Opinión',
     installApp: 'Engadir á pantalla de inicio',
     legal: 'Aviso legal e privacidade',
+  },
+  theme: {
+    title: 'Escolle o tema',
+    subtitle: 'Personaliza o fondo e o ambiente da app.',
+    indigo: 'Índigo',
+    emerald: 'Esmeralda',
+    ocean: 'Océano',
+    amber: 'Ámbar',
+    purple: 'Púrpura',
+    neutral: 'Neutro',
+    light: 'Claro',
+    sand: 'Area',
   },
   install: {
     title: 'Tena sempre a man',

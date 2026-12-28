@@ -68,9 +68,9 @@ export const HomeScreen = memo(function HomeScreen({
             aria-pressed={soundEnabled}
           >
             {soundEnabled ? (
-              <Volume2 size={20} className="text-brand-400" />
+              <Volume2 size={20} className="text-brand-400 light:text-brand-600" />
             ) : (
-              <VolumeX size={20} className="text-slate-400" />
+              <VolumeX size={20} className="text-slate-400 light:text-slate-500" />
             )}
           </Button>
 
@@ -99,7 +99,7 @@ export const HomeScreen = memo(function HomeScreen({
             data-iris-origin=""
             onClick={onStartTimer}
             aria-label={pausedSession ? t('home.resume') : t('home.start')}
-            className="group relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full p-[5px] shadow-[0_14px_40px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] sm:h-52 sm:w-52"
+            className="group relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full p-[5px] shadow-[0_14px_40px_rgba(0,0,0,0.55)] light:shadow-[0_14px_36px_rgba(15,23,42,0.22)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] sm:h-52 sm:w-52"
           >
             <span
               aria-hidden="true"
@@ -107,17 +107,17 @@ export const HomeScreen = memo(function HomeScreen({
                 pausedSession ? 'hero-ai-ring-paused' : 'hero-ai-ring'
               }`}
             />
-            <span className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-1.5 rounded-full bg-slate-950/90 text-white backdrop-blur-md">
+            <span className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-1.5 rounded-full bg-slate-950/90 text-white backdrop-blur-md light:bg-white light:text-slate-950">
               <Play
                 size={40}
                 fill="currentColor"
-                className="translate-x-0.5 text-white transition-transform duration-200 group-hover:scale-105"
+                className="translate-x-0.5 text-white transition-transform duration-200 group-hover:scale-105 light:text-slate-950"
               />
-              <span className="text-base font-extrabold uppercase tracking-[0.14em] text-white">
+              <span className="text-base font-extrabold uppercase tracking-[0.14em] text-white light:text-slate-950">
                 {pausedSession ? t('home.resumeShort') : t('home.startShort')}
               </span>
               {pausedSession ? (
-                <span className="text-xs font-semibold tabular-nums text-amber-300">
+                <span className="text-xs font-semibold tabular-nums text-amber-300 light:text-amber-800">
                   {t('home.pausedCycleSummary', {
                     x: pausedSession.cycleIndex + 1,
                     total: config.cyclesPerSession,
@@ -125,7 +125,7 @@ export const HomeScreen = memo(function HomeScreen({
                   })}
                 </span>
               ) : (
-                <span className="text-xs font-semibold tabular-nums text-slate-400">
+                <span className="text-xs font-semibold tabular-nums text-slate-400 light:text-slate-700">
                   {t('home.sessionSummary', {
                     time: formatCompactDuration(estimatedSeconds),
                     cycles: config.cyclesPerSession,
@@ -138,10 +138,10 @@ export const HomeScreen = memo(function HomeScreen({
 
         <div className="flex flex-col items-center gap-2.5">
           {pausedSession && (
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-100 shadow-sm backdrop-blur-md">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-100 shadow-sm backdrop-blur-md light:border-amber-500/45 light:bg-amber-100/85 light:text-amber-900">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]"
+                className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)] light:bg-amber-500"
               />
               <span>{t('home.pausedPhase', { phase: t(pausedPhaseKey) })}</span>
             </div>
@@ -155,7 +155,7 @@ export const HomeScreen = memo(function HomeScreen({
                 onClick={() => setRestartSheetOpen(true)}
                 aria-label={t('home.restartShort')}
               >
-                <RotateCcw size={14} className="shrink-0 text-red-400" />
+                <RotateCcw size={14} className="shrink-0 text-red-400 light:text-red-600" />
                 <span>{t('home.restartShort')}</span>
               </Button>
             )}
@@ -166,7 +166,7 @@ export const HomeScreen = memo(function HomeScreen({
               onClick={onEditConfig}
               aria-label={t('home.reconfigure')}
             >
-              <SlidersHorizontal size={14} className="shrink-0 text-brand-400" />
+              <SlidersHorizontal size={14} className="shrink-0 text-brand-400 light:text-brand-600" />
               <span>{t('home.reconfigure')}</span>
             </Button>
           </div>

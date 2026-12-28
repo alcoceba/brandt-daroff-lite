@@ -11,20 +11,26 @@ describe('useTreatmentStore', () => {
   it('initializes with default state', () => {
     const state = useTreatmentStore.getState();
     expect(state.language).toBe('en');
+    expect(state.theme).toBe('indigo');
     expect(state.config).toEqual(DEFAULT_CONFIG);
     expect(state.settings).toEqual(DEFAULT_SETTINGS);
     expect(state.onboardingComplete).toBe(false);
   });
 
-  it('updates language and config', () => {
+  it('updates language, theme, and config', () => {
     useTreatmentStore.getState().setLanguage('ca');
+    useTreatmentStore.getState().setTheme('emerald');
     useTreatmentStore.getState().setConfig({ positionDuration: 45, cyclesPerSession: 3 });
 
     const state = useTreatmentStore.getState();
     expect(state.language).toBe('ca');
+    expect(state.theme).toBe('emerald');
     expect(state.config.positionDuration).toBe(45);
     expect(state.config.cyclesPerSession).toBe(3);
     expect(state.config.restBetweenPositions).toBe(DEFAULT_CONFIG.restBetweenPositions);
+
+    const persisted = JSON.parse(localStorage.getItem('brandt-daroff-lite-store') || '{}');
+    expect(persisted.state?.theme).toBe('emerald');
   });
 
   it('completes onboarding and toggles audio/vibration settings', () => {
@@ -40,6 +46,7 @@ describe('useTreatmentStore', () => {
 
   it('fullReset restores initial defaults', () => {
     useTreatmentStore.getState().setLanguage('es');
+    useTreatmentStore.getState().setTheme('purple');
     useTreatmentStore.getState().setConfig({ cyclesPerSession: 8 });
     useTreatmentStore.getState().completeOnboarding();
     useTreatmentStore.getState().toggleSound();
@@ -48,6 +55,7 @@ describe('useTreatmentStore', () => {
 
     const state = useTreatmentStore.getState();
     expect(state.language).toBe('en');
+    expect(state.theme).toBe('indigo');
     expect(state.config).toEqual(DEFAULT_CONFIG);
     expect(state.settings).toEqual(DEFAULT_SETTINGS);
     expect(state.onboardingComplete).toBe(false);

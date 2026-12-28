@@ -58,11 +58,10 @@ describe('CycleSessionScreen', () => {
     expect(onExit).toHaveBeenCalledTimes(1);
   });
 
-  it('toggles sound and handles reset confirmation dialog via top bar menu', () => {
+  it('toggles sound and handles reset confirmation dialog via top bar', () => {
     render(<CycleSessionScreen onExit={onExit} />);
 
     fireEvent.click(screen.getByRole('button', { name: /cycle\.start/i }));
-    fireEvent.click(screen.getByRole('button', { name: 'cycle.moreActions' }));
 
     fireEvent.click(screen.getByRole('button', { name: 'cycle.mute' }));
     expect(useTreatmentStore.getState().settings.sound).toBe(false);

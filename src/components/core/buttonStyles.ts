@@ -11,11 +11,15 @@ export type ButtonVariant =
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 export const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'btn-rim-gyr font-bold text-white',
-  secondary: 'btn-rim-slate font-semibold text-slate-200 hover:text-white',
-  success: 'btn-rim-green font-bold text-emerald-100 hover:text-white',
-  warning: 'btn-rim-amber font-bold text-amber-100 hover:text-white',
-  danger: 'btn-rim-red font-semibold text-red-200 hover:text-white',
+  primary: 'btn-rim-gyr font-bold text-white light:text-slate-950',
+  secondary:
+    'btn-rim-slate font-semibold text-slate-200 hover:text-white light:text-slate-900 light:hover:text-slate-950',
+  success:
+    'btn-rim-green font-bold text-emerald-100 hover:text-white light:text-emerald-950 light:hover:text-emerald-950',
+  warning:
+    'btn-rim-amber font-bold text-amber-100 hover:text-white light:text-amber-950 light:hover:text-amber-950',
+  danger:
+    'btn-rim-red font-semibold text-red-200 hover:text-white light:text-red-800 light:hover:text-red-950',
   'solid-success': 'btn-solid-green font-bold text-white',
   'solid-warning': 'btn-solid-amber font-bold text-slate-950',
   'solid-danger': 'btn-solid-red font-bold text-white',

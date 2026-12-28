@@ -59,13 +59,13 @@ export const InstallAppSheet = memo(function InstallAppSheet({
             icon={<CheckCircle2 size={18} />}
             title={t('install.installedTitle')}
           >
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-200">
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-200 light:text-slate-700">
               {t('install.installedBody')}
             </p>
           </SurfaceCard>
         ) : (
           <>
-            <p className="text-sm leading-relaxed text-slate-300">{t('install.subtitle')}</p>
+            <p className="text-sm leading-relaxed text-slate-300 light:text-slate-700">{t('install.subtitle')}</p>
 
             {canPrompt && (
               <Button variant="primary" size="lg" fullWidth onClick={handleInstall}>
@@ -77,7 +77,7 @@ export const InstallAppSheet = memo(function InstallAppSheet({
             <div
               role="tablist"
               aria-label={t('install.platformLabel')}
-              className="grid grid-cols-2 gap-2 rounded-full border border-slate-700/60 bg-slate-950/60 p-1"
+              className="grid grid-cols-2 gap-2 rounded-full border border-slate-700/60 bg-slate-950/60 p-1 light:border-slate-400/50 light:bg-slate-300/60"
             >
               {(['android', 'ios'] as const).map((platform) => {
                 const active = tab === platform;
@@ -90,8 +90,8 @@ export const InstallAppSheet = memo(function InstallAppSheet({
                     onClick={() => setTab(platform)}
                     className={`min-h-[40px] rounded-full text-xs font-bold transition-all sm:text-sm ${
                       active
-                        ? 'bg-slate-800 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-slate-800 text-white shadow-sm light:bg-white light:text-slate-950'
+                        : 'text-slate-400 hover:text-slate-200 light:text-slate-700 light:hover:text-slate-950'
                     }`}
                   >
                     {platform === 'android' ? 'Android' : 'iOS (Safari)'}
@@ -103,8 +103,8 @@ export const InstallAppSheet = memo(function InstallAppSheet({
             <SurfaceCard tone="slate">
               <ol className="flex flex-col gap-3">
                 {steps.map((step, index) => (
-                  <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-slate-200">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-brand-400/30 bg-brand-500/15 text-xs font-bold tabular-nums text-brand-300">
+                  <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-slate-200 light:text-slate-700">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-brand-400/30 bg-brand-500/15 text-xs font-bold tabular-nums text-brand-300 light:border-brand-600/30 light:text-brand-700">
                       {index + 1}
                     </span>
                     <span>{step}</span>

@@ -77,6 +77,7 @@ export const ja: TranslationSchema = {
   settings: {
     title: '設定',
     language: '言語',
+    theme: 'テーマ',
     feedback: '通知',
     manage: '管理',
     sound: 'サウンド',
@@ -85,6 +86,18 @@ export const ja: TranslationSchema = {
     sendFeedback: 'フィードバック',
     installApp: 'ホーム画面に追加',
     legal: '法的表記とプライバシー',
+  },
+  theme: {
+    title: 'テーマを選択',
+    subtitle: 'アプリの背景と雰囲気をカスタマイズできます。',
+    indigo: 'インディゴ',
+    emerald: 'エメラルド',
+    ocean: 'オーシャン',
+    amber: 'アンバー',
+    purple: 'パープル',
+    neutral: 'ニュートラル',
+    light: 'ライト',
+    sand: 'サンド',
   },
   install: {
     title: 'いつでもすぐに開く',

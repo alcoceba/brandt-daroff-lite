@@ -61,7 +61,7 @@ export const FeedbackSheet = memo(function FeedbackSheet({
         {hasVoted ? (
           <div className="surface-rim-green flex flex-col items-center gap-3.5 rounded-3xl p-5 text-center">
             {selectedOption && (
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/15 px-3.5 py-1.5 text-sm font-semibold text-brand-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/15 px-3.5 py-1.5 text-sm font-semibold text-brand-300 light:border-brand-600/30 light:text-brand-700">
                 <span aria-hidden="true" className="text-lg leading-none">
                   {selectedOption.emoji}
                 </span>
@@ -69,13 +69,13 @@ export const FeedbackSheet = memo(function FeedbackSheet({
               </div>
             )}
 
-            <p className="text-sm leading-relaxed text-slate-200">
+            <p className="text-sm leading-relaxed text-slate-200 light:text-slate-700">
               {t('feedback.thanksBody')}
             </p>
           </div>
         ) : (
           <>
-            <p className="text-sm leading-relaxed text-slate-300">{t('feedback.subtitle')}</p>
+            <p className="text-sm leading-relaxed text-slate-300 light:text-slate-700">{t('feedback.subtitle')}</p>
 
             <div
               className="grid grid-cols-4 gap-2.5"
@@ -87,7 +87,7 @@ export const FeedbackSheet = memo(function FeedbackSheet({
                   key={option.value}
                   type="button"
                   onClick={() => handleSelectRating(option.value)}
-                  className="btn-rim-slate flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-3 text-slate-100 hover:text-white active:scale-95"
+                  className="btn-rim-slate flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-3 text-slate-100 hover:text-white light:text-slate-900 light:hover:text-slate-950 active:scale-95"
                 >
                   <span aria-hidden="true" className="text-2xl leading-none">
                     {option.emoji}
@@ -97,8 +97,8 @@ export const FeedbackSheet = memo(function FeedbackSheet({
               ))}
             </div>
 
-            <div className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs text-slate-400">
-              <Lock size={13} className="shrink-0 text-brand-400" />
+            <div className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs text-slate-400 light:text-slate-700">
+              <Lock size={13} className="shrink-0 text-brand-400 light:text-brand-700" />
               <span>{t('feedback.privacy')}</span>
             </div>
           </>

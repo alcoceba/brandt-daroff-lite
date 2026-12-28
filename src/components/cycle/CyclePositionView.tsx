@@ -114,7 +114,7 @@ export const CyclePositionView = memo(function CyclePositionView({
 
       <p
         key={`lbl-${stepMeta.seq}`}
-        className={`relative z-10 flex h-14 items-center justify-center whitespace-pre-line text-center text-xl font-bold leading-7 tracking-tight text-white sm:h-16 sm:text-2xl sm:leading-8 ${labelAnim}`}
+        className={`relative z-10 flex h-14 items-center justify-center whitespace-pre-line text-center text-xl font-bold leading-7 tracking-tight text-white light:text-slate-900 sm:h-16 sm:text-2xl sm:leading-8 ${labelAnim}`}
       >
         {label}
       </p>
@@ -131,9 +131,9 @@ export const CyclePositionView = memo(function CyclePositionView({
           </div>
 
           <div
-            className={`relative z-10 inline-flex flex-col items-center gap-2 rounded-3xl border border-slate-700/50 bg-slate-950/55 px-6 py-3 text-center shadow-lg backdrop-blur-md ${pillAnim}`}
+            className={`relative z-10 inline-flex flex-col items-center gap-2 rounded-3xl border border-slate-700/50 bg-slate-950/55 px-6 py-3 text-center shadow-lg backdrop-blur-md light:border-slate-400/50 light:bg-white light:shadow-slate-900/15 ${pillAnim}`}
           >
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-300 light:text-slate-800">
               {cycleLabel}
             </p>
             <CycleProgressDots

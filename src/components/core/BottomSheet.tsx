@@ -68,7 +68,9 @@ export const BottomSheet = memo(function BottomSheet({
   if (!rendered) return null;
 
   const zIndexClass = nested ? 'z-50' : 'z-40';
-  const backdropBgClass = nested ? 'bg-slate-950/45' : 'bg-slate-950/70 backdrop-blur-sm';
+  const backdropBgClass = nested
+    ? 'bg-slate-950/45 light:bg-slate-900/25'
+    : 'bg-slate-950/70 light:bg-slate-900/40 backdrop-blur-sm';
 
   return (
     <div
@@ -94,7 +96,7 @@ export const BottomSheet = memo(function BottomSheet({
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className={`-mb-4 flex max-h-[92dvh] w-full flex-col rounded-t-3xl border-x border-t border-slate-700/70 bg-gradient-to-b from-slate-900 to-[#14193d] px-5 pb-4 pt-3 shadow-2xl transition-all duration-300 ease-out origin-top ${
+          className={`sheet-surface -mb-4 flex max-h-[92dvh] w-full flex-col rounded-t-3xl border-x border-t border-slate-700/70 light:border-slate-400/50 px-5 pb-4 pt-3 shadow-2xl transition-all duration-300 ease-out origin-top ${
             stacked
               ? 'pointer-events-none -translate-y-5 scale-[0.94] brightness-75'
               : 'translate-y-0 scale-100 brightness-100'
@@ -102,18 +104,18 @@ export const BottomSheet = memo(function BottomSheet({
         >
           <div
             aria-hidden="true"
-            className="mx-auto mb-2.5 h-1 w-10 shrink-0 rounded-full bg-slate-600/70 sm:mb-3.5"
+            className="mx-auto mb-2.5 h-1 w-10 shrink-0 rounded-full bg-slate-600/70 light:bg-slate-400 sm:mb-3.5"
           />
 
           <div className="mb-2.5 flex shrink-0 items-center justify-between gap-2 sm:mb-3.5">
-            <h2 className="text-lg font-bold text-white">{title}</h2>
+            <h2 className="text-lg font-bold text-white light:text-slate-950">{title}</h2>
             <div className="flex items-center gap-2">
               {headerAction}
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={t('common.cancel')}
-                className="btn-rim-slate flex h-9 w-9 items-center justify-center rounded-full text-slate-200 transition-all hover:text-white active:scale-95"
+                className="btn-rim-slate flex h-9 w-9 items-center justify-center rounded-full text-slate-200 transition-all hover:text-white light:text-slate-800 light:hover:text-slate-950 active:scale-95"
               >
                 <X size={16} />
               </button>

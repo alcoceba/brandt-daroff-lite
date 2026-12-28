@@ -14,56 +14,56 @@ const PALETTES: Record<
 > = {
   active: {
     sitting: {
-      completed: 'bg-brand-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]',
-      current: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]',
-      ring: 'ring-brand-500',
+      completed: 'bg-brand-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] light:bg-brand-700 light:shadow-none',
+      current: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.8)] light:bg-brand-600 light:shadow-none',
+      ring: 'ring-brand-500 light:ring-brand-700',
     },
     'lying-right': {
-      completed: 'bg-brand-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]',
-      current: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]',
-      ring: 'ring-brand-500',
+      completed: 'bg-brand-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] light:bg-brand-700 light:shadow-none',
+      current: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.8)] light:bg-brand-600 light:shadow-none',
+      ring: 'ring-brand-500 light:ring-brand-700',
     },
     'lying-left': {
-      completed: 'bg-brand-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]',
-      current: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]',
-      ring: 'ring-brand-500',
+      completed: 'bg-brand-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] light:bg-brand-700 light:shadow-none',
+      current: 'bg-brand-400 shadow-[0_0_10px_rgba(74,222,128,0.8)] light:bg-brand-600 light:shadow-none',
+      ring: 'ring-brand-500 light:ring-brand-700',
     },
     rest: {
-      completed: 'bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.55)]',
-      current: 'bg-yellow-300 shadow-[0_0_10px_rgba(253,224,71,0.8)]',
-      ring: 'ring-yellow-400',
+      completed: 'bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.55)] light:bg-amber-600 light:shadow-none',
+      current: 'bg-yellow-300 shadow-[0_0_10px_rgba(253,224,71,0.8)] light:bg-amber-600 light:shadow-none',
+      ring: 'ring-yellow-400 light:ring-amber-700',
     },
     'long-rest': {
-      completed: 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.55)]',
-      current: 'bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.8)]',
-      ring: 'ring-red-500',
+      completed: 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.55)] light:bg-red-600 light:shadow-none',
+      current: 'bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.8)] light:bg-red-600 light:shadow-none',
+      ring: 'ring-red-500 light:ring-red-700',
     },
   },
   paused: {
     sitting: {
-      completed: 'bg-amber-500',
-      current: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)]',
-      ring: 'ring-amber-500',
+      completed: 'bg-amber-500 light:bg-amber-600',
+      current: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)] light:bg-amber-600 light:shadow-none',
+      ring: 'ring-amber-500 light:ring-amber-700',
     },
     'lying-right': {
-      completed: 'bg-amber-500',
-      current: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)]',
-      ring: 'ring-amber-500',
+      completed: 'bg-amber-500 light:bg-amber-600',
+      current: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)] light:bg-amber-600 light:shadow-none',
+      ring: 'ring-amber-500 light:ring-amber-700',
     },
     'lying-left': {
-      completed: 'bg-amber-500',
-      current: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)]',
-      ring: 'ring-amber-500',
+      completed: 'bg-amber-500 light:bg-amber-600',
+      current: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)] light:bg-amber-600 light:shadow-none',
+      ring: 'ring-amber-500 light:ring-amber-700',
     },
     rest: {
-      completed: 'bg-amber-600',
-      current: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)]',
-      ring: 'ring-amber-600',
+      completed: 'bg-amber-600 light:bg-amber-700',
+      current: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.75)] light:bg-amber-600 light:shadow-none',
+      ring: 'ring-amber-600 light:ring-amber-800',
     },
     'long-rest': {
       completed: 'bg-red-700',
-      current: 'bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.75)]',
-      ring: 'ring-red-700',
+      current: 'bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.75)] light:bg-red-700 light:shadow-none',
+      ring: 'ring-red-700 light:ring-red-800',
     },
   },
 };
@@ -89,7 +89,7 @@ export const CycleProgressDots = memo(function CycleProgressDots({
                 ? `w-2.5 ${palette.completed}`
                 : isCurrent
                   ? `w-6 ring-2 ${palette.current} ${palette.ring}`
-                  : 'w-2.5 bg-slate-700/80'
+                  : 'w-2.5 bg-slate-700/80 light:bg-slate-400'
             }`}
           />
         );

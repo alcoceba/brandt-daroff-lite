@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Globe,
   MessageSquareHeart,
+  Palette,
   Play,
   ShieldCheck,
   SlidersHorizontal,
@@ -17,11 +18,13 @@ import { useTranslation } from 'react-i18next';
 import i18n from '@/i18n';
 import type { Language } from '@/types';
 import { LANGUAGES } from '@/constants/languages';
+import { getThemeOption } from '@/constants/themes';
 import { useTreatmentStore } from '@/store/useTreatmentStore';
 import { BottomSheet } from '@/components/core/BottomSheet';
 import { Button } from '@/components/core/Button';
 import { ConfirmDialog } from '@/components/core/ConfirmDialog';
 import { LanguageSheet } from '@/components/sheets/LanguageSheet';
+import { ThemeSheet } from '@/components/sheets/ThemeSheet';
 import { ReconfigureSheet } from '@/components/sheets/ReconfigureSheet';
 import { FeedbackSheet } from '@/components/sheets/FeedbackSheet';
 import { InstallAppSheet } from '@/components/sheets/InstallAppSheet';
@@ -35,11 +38,11 @@ interface SettingsSheetProps {
   onOpenPrivacy: () => void;
 }
 
-type ChildSheet = 'none' | 'language' | 'reconfigure' | 'feedback' | 'install';
+type ChildSheet = 'none' | 'language' | 'theme' | 'reconfigure' | 'feedback' | 'install';
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+    <h3 className="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 light:text-slate-700">
       {children}
     </h3>
   );
@@ -54,6 +57,8 @@ export const SettingsSheet = memo(function SettingsSheet({
   const { t } = useTranslation();
   const language = useTreatmentStore((s) => s.language);
   const setLanguage = useTreatmentStore((s) => s.setLanguage);
+  const theme = useTreatmentStore((s) => s.theme);
+  const setTheme = useTreatmentStore((s) => s.setTheme);
   const settings = useTreatmentStore((s) => s.settings);
   const toggleSound = useTreatmentStore((s) => s.toggleSound);
   const toggleVibration = useTreatmentStore((s) => s.toggleVibration);
@@ -94,6 +99,7 @@ export const SettingsSheet = memo(function SettingsSheet({
   };
 
   const activeLang = LANGUAGES.find((l) => l.code === language);
+  const activeTheme = getThemeOption(theme);
   const hasVibrate = typeof navigator !== 'undefined' && !!navigator.vibrate;
 
   return (
@@ -108,24 +114,24 @@ export const SettingsSheet = memo(function SettingsSheet({
         <div className="-mx-4 flex flex-col gap-4 overflow-y-auto px-4 pb-6 pt-1">
           <section className="flex flex-col gap-1.5">
             <SectionLabel>{t('settings.feedback')}</SectionLabel>
-            <div className="divide-y divide-slate-800/80 overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900/55">
+            <div className="divide-y divide-slate-800/80 overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900/55 light:divide-slate-200 light:border-slate-400/45 light:bg-white light:shadow-sm">
               <button
                 type="button"
                 onClick={toggleSound}
                 aria-pressed={settings.sound}
-                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800"
+                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 light:hover:bg-slate-100/90 light:active:bg-slate-200/80"
               >
                 {settings.sound ? (
-                  <Volume2 size={20} className="shrink-0 text-brand-400" />
+                  <Volume2 size={20} className="shrink-0 text-brand-400 light:text-brand-600" />
                 ) : (
-                  <VolumeX size={20} className="shrink-0 text-slate-400" />
+                  <VolumeX size={20} className="shrink-0 text-slate-400 light:text-slate-500" />
                 )}
-                <span className="flex-1 text-sm font-semibold text-white">{t('settings.sound')}</span>
+                <span className="flex-1 text-sm font-semibold text-white light:text-slate-900">{t('settings.sound')}</span>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                     settings.sound
-                      ? 'bg-brand-500/20 text-brand-400'
-                      : 'bg-slate-800 text-slate-400'
+                      ? 'bg-brand-500/20 text-brand-400 light:bg-brand-500/15 light:text-brand-700'
+                      : 'bg-slate-800 text-slate-400 light:bg-slate-200/80 light:text-slate-600'
                   }`}
                 >
                   {settings.sound ? t('common.yes') : t('common.no')}
@@ -136,13 +142,13 @@ export const SettingsSheet = memo(function SettingsSheet({
                 type="button"
                 onClick={handleTestSound}
                 disabled={!settings.sound}
-                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45"
+                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 light:hover:bg-slate-100/90 light:active:bg-slate-200/80 disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Play
                   size={18}
-                  className={`shrink-0 ${settings.sound ? 'text-brand-400' : 'text-slate-500'}`}
+                  className={`shrink-0 ${settings.sound ? 'text-brand-400 light:text-brand-600' : 'text-slate-500 light:text-slate-500'}`}
                 />
-                <span className="flex-1 text-sm font-semibold text-slate-200">
+                <span className="flex-1 text-sm font-semibold text-slate-200 light:text-slate-700">
                   {t('settings.testSound')}
                 </span>
               </button>
@@ -152,21 +158,21 @@ export const SettingsSheet = memo(function SettingsSheet({
                   type="button"
                   onClick={toggleVibration}
                   aria-pressed={settings.vibration}
-                  className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800"
+                  className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 light:hover:bg-slate-100/90 light:active:bg-slate-200/80"
                 >
                   {settings.vibration ? (
-                    <Vibrate size={20} className="shrink-0 text-brand-400" />
+                    <Vibrate size={20} className="shrink-0 text-brand-400 light:text-brand-600" />
                   ) : (
-                    <VibrateOff size={20} className="shrink-0 text-slate-400" />
+                    <VibrateOff size={20} className="shrink-0 text-slate-400 light:text-slate-500" />
                   )}
-                  <span className="flex-1 text-sm font-semibold text-white">
+                  <span className="flex-1 text-sm font-semibold text-white light:text-slate-900">
                     {t('settings.vibration')}
                   </span>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                       settings.vibration
-                        ? 'bg-brand-500/20 text-brand-400'
-                        : 'bg-slate-800 text-slate-400'
+                        ? 'bg-brand-500/20 text-brand-400 light:bg-brand-500/15 light:text-brand-700'
+                        : 'bg-slate-800 text-slate-400 light:bg-slate-200/80 light:text-slate-600'
                     }`}
                   >
                     {settings.vibration ? t('common.yes') : t('common.no')}
@@ -178,54 +184,77 @@ export const SettingsSheet = memo(function SettingsSheet({
 
           <section className="flex flex-col gap-1.5">
             <SectionLabel>{t('settings.manage')}</SectionLabel>
-            <div className="divide-y divide-slate-800/80 overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900/55">
+            <div className="divide-y divide-slate-800/80 overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900/55 light:divide-slate-200 light:border-slate-400/45 light:bg-white light:shadow-sm">
               <button
                 type="button"
                 onClick={() => setChildSheet('language')}
-                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800"
+                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 light:hover:bg-slate-100/90 light:active:bg-slate-200/80"
               >
-                <Globe size={20} className="shrink-0 text-sky-400" />
-                <span className="flex-1 text-sm font-semibold text-white">
+                <Globe size={20} className="shrink-0 text-sky-400 light:text-sky-600" />
+                <span className="flex-1 text-sm font-semibold text-white light:text-slate-900">
                   {t('settings.language')}
                 </span>
-                {activeLang && <span className="text-xs text-slate-400">{activeLang.label}</span>}
-                <ChevronRight size={17} className="shrink-0 text-slate-500" />
+                {activeLang && <span className="text-xs text-slate-400 light:text-slate-700">{activeLang.label}</span>}
+                <ChevronRight size={17} className="shrink-0 text-slate-500 light:text-slate-500" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setChildSheet('theme')}
+                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 light:hover:bg-slate-100/90 light:active:bg-slate-200/80"
+              >
+                <Palette size={20} className="shrink-0 text-violet-400 light:text-violet-600" />
+                <span className="flex-1 text-sm font-semibold text-white light:text-slate-900">
+                  {t('settings.theme')}
+                </span>
+                <span className="flex items-center gap-1.5 text-xs text-slate-400 light:text-slate-700">
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      background: `linear-gradient(135deg, ${activeTheme.bgFrom}, ${activeTheme.bgTo})`,
+                      borderColor: activeTheme.accent,
+                    }}
+                    className="h-3.5 w-3.5 rounded-full border"
+                  />
+                  <span>{t(activeTheme.labelKey)}</span>
+                </span>
+                <ChevronRight size={17} className="shrink-0 text-slate-500 light:text-slate-500" />
               </button>
 
               <button
                 type="button"
                 onClick={() => setChildSheet('reconfigure')}
-                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800"
+                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 light:hover:bg-slate-100/90 light:active:bg-slate-200/80"
               >
-                <SlidersHorizontal size={20} className="shrink-0 text-brand-400" />
-                <span className="flex-1 text-sm font-semibold text-white">
+                <SlidersHorizontal size={20} className="shrink-0 text-brand-400 light:text-brand-600" />
+                <span className="flex-1 text-sm font-semibold text-white light:text-slate-900">
                   {t('home.reconfigure')}
                 </span>
-                <ChevronRight size={17} className="shrink-0 text-slate-500" />
+                <ChevronRight size={17} className="shrink-0 text-slate-500 light:text-slate-500" />
               </button>
 
               <button
                 type="button"
                 onClick={() => setChildSheet('install')}
-                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800"
+                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 light:hover:bg-slate-100/90 light:active:bg-slate-200/80"
               >
-                <Smartphone size={20} className="shrink-0 text-emerald-400" />
-                <span className="flex-1 text-sm font-semibold text-white">
+                <Smartphone size={20} className="shrink-0 text-emerald-400 light:text-emerald-600" />
+                <span className="flex-1 text-sm font-semibold text-white light:text-slate-900">
                   {t('settings.installApp')}
                 </span>
-                <ChevronRight size={17} className="shrink-0 text-slate-500" />
+                <ChevronRight size={17} className="shrink-0 text-slate-500 light:text-slate-500" />
               </button>
 
               <button
                 type="button"
                 onClick={() => setChildSheet('feedback')}
-                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800"
+                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 light:hover:bg-slate-100/90 light:active:bg-slate-200/80"
               >
-                <MessageSquareHeart size={20} className="shrink-0 text-amber-400" />
-                <span className="flex-1 text-sm font-semibold text-white">
+                <MessageSquareHeart size={20} className="shrink-0 text-amber-400 light:text-amber-600" />
+                <span className="flex-1 text-sm font-semibold text-white light:text-slate-900">
                   {t('settings.sendFeedback')}
                 </span>
-                <ChevronRight size={17} className="shrink-0 text-slate-500" />
+                <ChevronRight size={17} className="shrink-0 text-slate-500 light:text-slate-500" />
               </button>
 
               <button
@@ -234,13 +263,13 @@ export const SettingsSheet = memo(function SettingsSheet({
                   onClose();
                   onOpenPrivacy();
                 }}
-                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800"
+                className="flex min-h-[52px] w-full items-center gap-3.5 px-4 text-left transition-colors hover:bg-slate-800/60 active:bg-slate-800 light:hover:bg-slate-100/90 light:active:bg-slate-200/80"
               >
-                <ShieldCheck size={20} className="shrink-0 text-slate-300" />
-                <span className="flex-1 text-sm font-semibold text-white">
+                <ShieldCheck size={20} className="shrink-0 text-slate-300 light:text-slate-600" />
+                <span className="flex-1 text-sm font-semibold text-white light:text-slate-900">
                   {t('settings.legal')}
                 </span>
-                <ChevronRight size={17} className="shrink-0 text-slate-500" />
+                <ChevronRight size={17} className="shrink-0 text-slate-500 light:text-slate-500" />
               </button>
             </div>
           </section>
@@ -264,6 +293,14 @@ export const SettingsSheet = memo(function SettingsSheet({
         nested
         currentLanguage={language}
         onSelect={handleSelectLanguage}
+        onClose={() => setChildSheet('none')}
+      />
+
+      <ThemeSheet
+        open={childSheet === 'theme'}
+        nested
+        currentTheme={theme}
+        onSelect={setTheme}
         onClose={() => setChildSheet('none')}
       />
 

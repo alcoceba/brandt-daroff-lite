@@ -63,12 +63,12 @@ export const WizardScreen = memo(function WizardScreen({
               headingAs="h1"
               className="w-full p-5 backdrop-blur-md"
             >
-              <p className="mt-3 text-sm leading-relaxed text-slate-200/90">
+              <p className="mt-3 text-sm leading-relaxed text-slate-200/90 light:text-slate-700">
                 {t('wizard.disclaimerShortBody')}
               </p>
 
-              <div className="mt-4 flex items-center gap-2.5 border-t border-slate-700/50 pt-3.5 text-xs font-medium text-slate-300/90">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-400">
+              <div className="mt-4 flex items-center gap-2.5 border-t border-slate-700/50 pt-3.5 text-xs font-medium text-slate-300/90 light:border-slate-300/70 light:text-slate-600">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-400 light:text-brand-700">
                   <Lock size={12} />
                 </span>
                 <span>{t('wizard.storagePrivacyShort')}</span>
@@ -83,7 +83,7 @@ export const WizardScreen = memo(function WizardScreen({
               className="text-base sm:text-lg"
             >
               <span>{t('wizard.disclaimerContinue')}</span>
-              <span className="animate-arrow-bounce text-brand-400">
+              <span className="animate-arrow-bounce text-brand-400 light:text-brand-600">
                 <ArrowRight size={18} />
               </span>
             </Button>
@@ -99,9 +99,9 @@ export const WizardScreen = memo(function WizardScreen({
             aria-haspopup="dialog"
             aria-expanded={sheetOpen}
           >
-            <Globe size={15} className="text-brand-400" />
+            <Globe size={15} className="text-brand-400 light:text-brand-600" />
             <span>{activeLang?.label ?? selectedLanguage.toUpperCase()}</span>
-            <ChevronDown size={14} className="text-slate-400" />
+            <ChevronDown size={14} className="text-slate-400 light:text-slate-500" />
           </Button>
         </div>
       </div>

@@ -16,11 +16,11 @@ interface TimerProps {
 }
 
 const RING_COLOR: Record<PositionKind, { running: string; paused: string }> = {
-  sitting: { running: '#22c55e', paused: '#f59e0b' },
-  'lying-right': { running: '#22c55e', paused: '#f59e0b' },
-  'lying-left': { running: '#22c55e', paused: '#f59e0b' },
-  rest: { running: '#facc15', paused: '#ca8a04' },
-  'long-rest': { running: '#dc2626', paused: '#b91c1c' },
+  sitting: { running: 'var(--ring-active, #22c55e)', paused: 'var(--ring-paused, #f59e0b)' },
+  'lying-right': { running: 'var(--ring-active, #22c55e)', paused: 'var(--ring-paused, #f59e0b)' },
+  'lying-left': { running: 'var(--ring-active, #22c55e)', paused: 'var(--ring-paused, #f59e0b)' },
+  rest: { running: 'var(--ring-rest, #facc15)', paused: 'var(--ring-rest-paused, #ca8a04)' },
+  'long-rest': { running: 'var(--ring-long-rest, #dc2626)', paused: 'var(--ring-long-rest-paused, #b91c1c)' },
 };
 
 export const Timer = memo(function Timer({
@@ -30,7 +30,7 @@ export const Timer = memo(function Timer({
   kind = 'sitting',
   size = 300,
   strokeWidth = 14,
-  trackColor = 'rgba(148, 163, 184, 0.14)',
+  trackColor = 'var(--timer-track, rgba(148, 163, 184, 0.14))',
   centerContent,
   className = '',
 }: TimerProps) {
@@ -63,8 +63,8 @@ export const Timer = memo(function Timer({
           cx={size / 2}
           cy={size / 2}
           r={radius - strokeWidth / 2 - 2}
-          fill="rgba(6, 11, 28, 0.78)"
-          stroke="rgba(255, 255, 255, 0.07)"
+          fill="var(--timer-face, rgba(6, 11, 28, 0.78))"
+          stroke="var(--timer-face-stroke, rgba(255, 255, 255, 0.07))"
           strokeWidth="1.5"
         />
         <circle
@@ -85,19 +85,19 @@ export const Timer = memo(function Timer({
           strokeLinecap="round"
           strokeDasharray={dashArray}
           strokeDashoffset={dashOffset}
-          style={{ filter: `drop-shadow(0 0 8px ${strokeColor}99)` }}
+          style={{ filter: `drop-shadow(0 0 6px color-mix(in srgb, ${strokeColor} 45%, transparent))` }}
           className="transition-[stroke] duration-500"
         />
       </svg>
 
       {totalDuration > 0 && (
-        <span className="timer-text absolute z-20 flex flex-col items-center justify-center text-5xl font-extrabold tracking-tight tabular-nums text-white sm:text-6xl">
+        <span className="timer-text absolute z-20 flex flex-col items-center justify-center text-5xl font-extrabold tracking-tight tabular-nums text-white light:text-slate-950 sm:text-6xl">
           {centerContent !== undefined ? (
             centerContent
           ) : !isRunning ? (
             <>
-              <Pause size={42} className="timer-pause-icon text-amber-300 sm:h-12 sm:w-12" />
-              <span className="mt-1 text-lg font-bold tabular-nums text-slate-300">
+              <Pause size={42} className="timer-pause-icon text-amber-300 light:text-amber-700 sm:h-12 sm:w-12" />
+              <span className="mt-1 text-lg font-bold tabular-nums text-slate-300 light:text-slate-700">
                 {formatTime(secondsRemaining)}
               </span>
             </>

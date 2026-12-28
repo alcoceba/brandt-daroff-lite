@@ -77,6 +77,7 @@ export const nl: TranslationSchema = {
   settings: {
     title: 'Instellingen',
     language: 'Taal',
+    theme: 'Thema',
     feedback: 'Signalen',
     manage: 'Beheren',
     sound: 'Geluid',
@@ -85,6 +86,18 @@ export const nl: TranslationSchema = {
     sendFeedback: 'Feedback',
     installApp: 'Toevoegen aan startscherm',
     legal: 'Juridische kennisgeving & privacy',
+  },
+  theme: {
+    title: 'Kies thema',
+    subtitle: 'Pas de achtergrond en sfeer van de app aan.',
+    indigo: 'Indigo',
+    emerald: 'Smaragd',
+    ocean: 'Oceaan',
+    amber: 'Amber',
+    purple: 'Paars',
+    neutral: 'Neutraal',
+    light: 'Licht',
+    sand: 'Zand',
   },
   install: {
     title: 'Altijd binnen handbereik',

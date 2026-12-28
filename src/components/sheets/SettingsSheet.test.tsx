@@ -65,6 +65,13 @@ describe('SettingsSheet', () => {
     expect(useTreatmentStore.getState().language).toBe('ca');
     expect(screen.queryByRole('dialog', { name: 'language.title' })).not.toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole('button', { name: /settings\.theme/i }));
+    const themeDialog = screen.getByRole('dialog', { name: 'theme.title' });
+    fireEvent.click(within(themeDialog).getByRole('button', { name: 'theme.ocean' }));
+    expect(useTreatmentStore.getState().theme).toBe('ocean');
+    fireEvent.click(within(themeDialog).getByRole('button', { name: 'common.cancel' }));
+    expect(screen.queryByRole('dialog', { name: 'theme.title' })).not.toBeInTheDocument();
+
     fireEvent.click(screen.getByRole('button', { name: /home\.reconfigure/i }));
     const reconfigDialog = screen.getByRole('dialog', { name: 'home.reconfigure' });
     fireEvent.click(within(reconfigDialog).getByRole('button', { name: '45s' }));

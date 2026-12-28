@@ -77,6 +77,7 @@ export const hi: TranslationSchema = {
   settings: {
     title: 'सेटिंग्स',
     language: 'भाषा',
+    theme: 'थीम',
     feedback: 'संकेत',
     manage: 'प्रबंधन',
     sound: 'ध्वनि',
@@ -85,6 +86,18 @@ export const hi: TranslationSchema = {
     sendFeedback: 'प्रतिक्रिया',
     installApp: 'होम स्क्रीन पर जोड़ें',
     legal: 'कानूनी सूचना और गोपनीयता',
+  },
+  theme: {
+    title: 'थीम चुनें',
+    subtitle: 'ऐप की पृष्ठभूमि और रंग-रूप को अपनी पसंद से बदलें।',
+    indigo: 'इंडिगो',
+    emerald: 'एमरल्ड',
+    ocean: 'ओशन',
+    amber: 'एम्बर',
+    purple: 'पर्पल',
+    neutral: 'न्यूट्रल',
+    light: 'लाइट',
+    sand: 'सैंड',
   },
   install: {
     title: 'हमेशा हाथ में रखें',

@@ -17,19 +17,19 @@ const ICONS: Record<PositionKind, LucideIcon> = {
 };
 
 const COLORS: Record<PositionKind, string> = {
-  sitting: 'text-amber-400',
-  'lying-right': 'text-brand-500',
-  'lying-left': 'text-brand-500',
-  rest: 'text-yellow-400',
-  'long-rest': 'text-red-500',
+  sitting: 'text-amber-400 light:text-amber-700',
+  'lying-right': 'text-brand-500 light:text-brand-700',
+  'lying-left': 'text-brand-500 light:text-brand-700',
+  rest: 'text-yellow-400 light:text-amber-700',
+  'long-rest': 'text-red-500 light:text-red-700',
 };
 
 const PAUSED_COLORS: Record<PositionKind, string> = {
-  sitting: 'text-amber-600',
-  'lying-right': 'text-amber-500',
-  'lying-left': 'text-amber-500',
-  rest: 'text-amber-600',
-  'long-rest': 'text-red-700',
+  sitting: 'text-amber-600 light:text-amber-800',
+  'lying-right': 'text-amber-500 light:text-amber-700',
+  'lying-left': 'text-amber-500 light:text-amber-700',
+  rest: 'text-amber-600 light:text-amber-800',
+  'long-rest': 'text-red-700 light:text-red-800',
 };
 
 const ANIMATIONS: Record<PositionKind, string> = {

@@ -77,6 +77,7 @@ export const ko: TranslationSchema = {
   settings: {
     title: '설정',
     language: '언어',
+    theme: '테마',
     feedback: '알림',
     manage: '관리',
     sound: '소리',
@@ -85,6 +86,18 @@ export const ko: TranslationSchema = {
     sendFeedback: '피드백',
     installApp: '홈 화면에 추가',
     legal: '법적 고지 및 개인정보',
+  },
+  theme: {
+    title: '테마 선택',
+    subtitle: '앱의 배경과 분위기를 원하는 대로 꾸며보세요.',
+    indigo: '인디고',
+    emerald: '에메랄드',
+    ocean: '오션',
+    amber: '앰버',
+    purple: '퍼플',
+    neutral: '뉴트럴',
+    light: '라이트',
+    sand: '샌드',
   },
   install: {
     title: '언제든 빠르게 열기',

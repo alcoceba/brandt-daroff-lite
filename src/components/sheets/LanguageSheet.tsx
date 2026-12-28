@@ -52,13 +52,13 @@ export const LanguageSheet = memo(function LanguageSheet({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('language.searchPlaceholder')}
           aria-label={t('language.searchPlaceholder')}
-          className="w-full rounded-xl border border-slate-700/70 bg-slate-950/60 py-2.5 pl-9 pr-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-brand-500/70"
+          className="w-full rounded-xl border border-slate-700/70 bg-slate-950/60 py-2.5 pl-9 pr-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-brand-500/70 light:border-slate-400/70 light:bg-white light:text-slate-950 light:placeholder-slate-500"
         />
       </div>
 
       <ul className="flex max-h-[45dvh] flex-col gap-1.5 overflow-y-auto pr-0.5">
         {filtered.length === 0 ? (
-          <li className="py-6 text-center text-sm text-slate-400">
+          <li className="py-6 text-center text-sm text-slate-400 light:text-slate-700">
             {t('language.noResults')}
           </li>
         ) : (
@@ -75,15 +75,15 @@ export const LanguageSheet = memo(function LanguageSheet({
                   aria-pressed={active}
                   className={`flex min-h-[48px] w-full items-center justify-between rounded-xl border px-3.5 text-sm font-semibold transition-all active:scale-[0.99] ${
                     active
-                      ? 'border-brand-500/50 bg-brand-500/15 text-white'
-                      : 'border-transparent bg-slate-800/35 text-slate-200 hover:bg-slate-800/75 hover:text-white'
+                      ? 'border-brand-500/50 bg-brand-500/15 text-white light:border-brand-700 light:bg-brand-500/15 light:text-slate-950'
+                      : 'border-transparent bg-slate-800/35 text-slate-200 hover:bg-slate-800/75 hover:text-white light:border-slate-300/80 light:bg-white light:text-slate-900 light:hover:border-slate-400'
                   }`}
                 >
                   <span>{label}</span>
                   {active ? (
-                    <Check size={17} className="text-brand-400" />
+                    <Check size={17} className="text-brand-400 light:text-brand-700" />
                   ) : (
-                    <span className="text-[11px] font-bold uppercase text-slate-500">
+                    <span className="text-[11px] font-bold uppercase text-slate-500 light:text-slate-600">
                       {code}
                     </span>
                   )}

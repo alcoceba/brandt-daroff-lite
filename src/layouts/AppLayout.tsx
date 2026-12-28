@@ -39,7 +39,7 @@ export function AppLayout({
       >
         {showAmbientGlow && <AmbientGlow />}
       </div>
-      <div className="relative z-10 mx-auto flex h-dvh w-full max-w-[480px] flex-col overflow-hidden border-x border-slate-800 shadow-xl">
+      <div className="relative z-10 mx-auto flex h-dvh w-full max-w-[480px] flex-col overflow-hidden border-x border-[var(--shell-border)] shadow-xl">
         <div className="app-shell flex flex-1 flex-col overflow-hidden">
           <main
             ref={mainRef}
@@ -63,14 +63,14 @@ function GlobalFooter({
 }) {
   const { t } = useTranslation();
   return (
-    <footer className="relative z-[1] shrink-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-slate-800/70 px-4 py-3 text-center text-xs text-slate-500 sm:justify-between sm:px-6">
+    <footer className="relative z-[1] shrink-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-slate-800/70 px-4 py-3 text-center text-xs text-slate-500 light:border-slate-500/25 light:text-slate-700 sm:justify-between sm:px-6">
       <span>{t('footer.copyright', { year: new Date().getFullYear() })}</span>
       <div className="flex items-center gap-3">
         {onOpenFeedback && (
           <button
             type="button"
             onClick={onOpenFeedback}
-            className="flex items-center gap-1 text-slate-400 transition-colors hover:text-white"
+            className="flex items-center gap-1 text-slate-400 transition-colors hover:text-white light:font-medium light:text-slate-800 light:hover:text-slate-950"
           >
             <MessageSquareHeart size={13} />
             {t('footer.feedback')}
@@ -80,7 +80,7 @@ function GlobalFooter({
           <button
             type="button"
             onClick={onOpenLegal}
-            className="text-slate-400 transition-colors hover:text-white"
+            className="text-slate-400 transition-colors hover:text-white light:font-medium light:text-slate-800 light:hover:text-slate-950"
           >
             {t('footer.legal')}
           </button>
@@ -89,7 +89,7 @@ function GlobalFooter({
           href="https://github.com/alcoceba/brandt-daroff-lite"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 text-slate-400 transition-colors hover:text-white"
+          className="flex items-center gap-1 text-slate-400 transition-colors hover:text-white light:font-medium light:text-slate-800 light:hover:text-slate-950"
           title={t('footer.github')}
         >
           <GitHubIcon size={14} />

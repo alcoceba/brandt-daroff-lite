@@ -77,6 +77,7 @@ export const pt: TranslationSchema = {
   settings: {
     title: 'Configurações',
     language: 'Idioma',
+    theme: 'Tema',
     feedback: 'Avisos',
     manage: 'Gerenciar',
     sound: 'Som',
@@ -85,6 +86,18 @@ export const pt: TranslationSchema = {
     sendFeedback: 'Feedback',
     installApp: 'Adicionar à tela inicial',
     legal: 'Aviso legal e privacidade',
+  },
+  theme: {
+    title: 'Escolher tema',
+    subtitle: 'Personalize o fundo e o ambiente do aplicativo.',
+    indigo: 'Índigo',
+    emerald: 'Esmeralda',
+    ocean: 'Oceano',
+    amber: 'Âmbar',
+    purple: 'Roxo',
+    neutral: 'Neutro',
+    light: 'Claro',
+    sand: 'Areia',
   },
   install: {
     title: 'Tenha sempre à mão',

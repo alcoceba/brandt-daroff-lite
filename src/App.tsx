@@ -17,6 +17,7 @@ import { trackPageView } from '@/utils/analytics';
 import { shouldAutoOpenFeedback } from '@/utils/feedback';
 import { initPwaInstallListener } from '@/utils/pwaInstall';
 import { registerAudioUnlock, unlockAudio } from '@/utils/sound';
+import { applyTheme } from '@/utils/theme';
 
 type ActiveSheet = 'none' | 'settings' | 'reconfigure' | 'feedback';
 type TransitionDirection =
@@ -102,6 +103,7 @@ function detectLanguage(): Language {
 
 export default function App() {
   const language = useTreatmentStore((s) => s.language);
+  const theme = useTreatmentStore((s) => s.theme);
   const onboardingComplete = useTreatmentStore((s) => s.onboardingComplete);
 
   const initialPrivacy = isPrivacyHash(window.location.hash);
@@ -198,6 +200,10 @@ export default function App() {
     void i18n.changeLanguage(language);
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
 
   useEffect(() => {
     if (!splashDone) return;

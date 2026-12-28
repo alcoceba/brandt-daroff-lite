@@ -123,6 +123,22 @@ describe('App routing', () => {
     expect(screen.getByRole('heading', { name: 'legal.title' })).toBeInTheDocument();
   });
 
+  it('applies selected theme to document root', () => {
+    useTreatmentStore.getState().completeOnboarding();
+    render(<App />);
+    passSplash();
+
+    expect(document.documentElement.dataset.theme).toBe('indigo');
+
+    fireEvent.click(screen.getByRole('button', { name: 'home.settings' }));
+    const settingsSheet = screen.getByRole('dialog', { name: 'settings.title' });
+    fireEvent.click(within(settingsSheet).getByRole('button', { name: /settings\.theme/i }));
+    const themeSheet = screen.getByRole('dialog', { name: 'theme.title' });
+    fireEvent.click(within(themeSheet).getByRole('button', { name: 'theme.amber' }));
+
+    expect(document.documentElement.dataset.theme).toBe('amber');
+  });
+
   it('auto-opens feedback sheet on the 3rd home visit and marks dismissed if closed without voting', () => {
     useTreatmentStore.getState().completeOnboarding();
     useTreatmentStore.getState().incrementFeedbackOpenCount();

@@ -33,7 +33,7 @@ export const ConfirmDialog = memo(function ConfirmDialog({
   return (
     <BottomSheet open={open} onClose={onCancel} title={title} nested={nested}>
       <div className="-mx-4 flex flex-col gap-5 px-4 pb-6 pt-1">
-        <p className="text-sm leading-relaxed text-slate-300">{body}</p>
+        <p className="text-sm leading-relaxed text-slate-300 light:text-slate-600">{body}</p>
         <div className="flex flex-col gap-2.5">
           <Button
             variant={danger ? 'solid-danger' : 'primary'}

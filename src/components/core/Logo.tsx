@@ -30,7 +30,7 @@ export const Logo = memo(function Logo({
     const iconSize = size === MARK ? 22 : size;
     return (
       <div className={`flex items-center gap-2.5 ${className}`}>
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-500/25 bg-slate-950/75 shadow-sm shadow-brand-950/50">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-500/25 bg-slate-950/75 shadow-sm shadow-brand-950/50 light:border-slate-400/50 light:bg-white light:shadow-slate-900/10">
           <svg
             width={iconSize}
             height={iconSize}
@@ -53,11 +53,11 @@ export const Logo = memo(function Logo({
         </div>
         {showWordmark && (
           <div className="leading-tight">
-            <span className="block text-base font-extrabold tracking-tight text-white sm:text-lg">
+            <span className="block text-base font-extrabold tracking-tight text-white light:text-slate-950 sm:text-lg">
               {displayName}
             </span>
             {displayTagline && (
-              <span className="hidden text-[11px] font-medium text-slate-400 sm:block">
+              <span className="hidden text-[11px] font-medium text-slate-400 light:text-slate-700 sm:block">
                 {displayTagline}
               </span>
             )}
@@ -90,8 +90,8 @@ export const Logo = memo(function Logo({
       </svg>
       {showWordmark && (
         <div className="text-center leading-tight">
-          <p className="text-xl font-bold tracking-tight text-white">{displayName}</p>
-          <p className="text-xs font-medium text-slate-400">{displayTagline}</p>
+          <p className="text-xl font-bold tracking-tight text-white light:text-slate-950">{displayName}</p>
+          <p className="text-xs font-medium text-slate-400 light:text-slate-700">{displayTagline}</p>
         </div>
       )}
     </div>

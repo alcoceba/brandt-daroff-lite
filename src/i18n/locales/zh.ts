@@ -77,6 +77,7 @@ export const zh: TranslationSchema = {
   settings: {
     title: '设置',
     language: '语言',
+    theme: '主题',
     feedback: '提示音与振动',
     manage: '管理',
     sound: '声音',
@@ -85,6 +86,18 @@ export const zh: TranslationSchema = {
     sendFeedback: '反馈',
     installApp: '添加到主屏幕',
     legal: '法律声明与隐私',
+  },
+  theme: {
+    title: '选择主题',
+    subtitle: '自定义应用背景与氛围配色。',
+    indigo: '靛蓝',
+    emerald: '翡翠',
+    ocean: '海洋',
+    amber: '琥珀',
+    purple: '紫罗兰',
+    neutral: '中性灰',
+    light: '浅色',
+    sand: '暖沙',
   },
   install: {
     title: '随时随手打开',
