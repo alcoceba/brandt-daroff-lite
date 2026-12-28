@@ -1,8 +1,8 @@
 # Brandt-Daroff Timer (`brandt-daroff-lite`)
 
-A lightweight, offline-first PWA interval timer for Brandt-Daroff-type exercises.
+A free, personal, non-profit, offline-first PWA interval timer for Brandt-Daroff-type exercises — live at **[brandtdaroff.app](https://brandtdaroff.app)**.
 
-> **Disclaimer:** This is **not** a medical app or medical device. It is strictly a configurable interval timer and does not provide medical advice, diagnosis, or treatment.
+> **Disclaimer:** This is **not** a medical app or medical device. It is strictly a configurable interval timer and does not provide medical advice, make diagnoses, or store any history or health data.
 
 ## Features
 
@@ -30,5 +30,11 @@ npm run test
 npm run test:coverage
 npm run test:worker
 npm run test:e2e
+npm run storybook
+npm run build-storybook
 npm run deploy
 ```
+
+## License
+
+Licensed under [CC BY-NC 4.0](LICENSE.md) (Attribution-NonCommercial 4.0 International).
