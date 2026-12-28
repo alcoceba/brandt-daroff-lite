@@ -2,11 +2,11 @@
 
 _Last updated: 2026-12-26_
 
-**Brandt-Daroff Timer** (`brandt-daroff-lite`) is a lightweight, offline-first interval timer built with a privacy-first design.
+**Brandt-Daroff Timer** (`brandt-daroff-lite`) is a free, personal, non-profit, offline-first interval timer built with a privacy-first design.
 
 ## 1. Not a Medical App
 - This application is **not** a medical app or medical device.
-- It does not offer medical advice, diagnosis, monitoring, or treatment, and does not collect or store any health data, treatment days, streaks, or session history.
+- It does not provide medical advice, make diagnoses, or store any session history, treatment days, streaks, or health data.
 
 ## 2. Local Preferences (`localStorage`)
 - Only your language, configured timer durations, audio/vibration preferences, and local feedback prompt state are saved locally in your browser (`localStorage` key `brandt-daroff-lite-store`).

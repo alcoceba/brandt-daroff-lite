@@ -14,9 +14,9 @@ To view a copy of this license, visit https://creativecommons.org/licenses/by-nc
 ## Under the following terms:
 
 - **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
-- **NonCommercial** — You may not use the material for commercial purposes. Commercial use, including but not limited to selling, sublicensing, using in a business, or acquiring the extension for proprietary or commercial development, is strictly prohibited without explicit written permission from the copyright holder.
+- **NonCommercial** — You may not use the material for commercial purposes. Commercial use, including but not limited to selling, sublicensing, using in a business, or acquiring the application for proprietary or commercial development, is strictly prohibited without explicit written permission from the copyright holder.
 
-For commercial use, including but not limited to selling, sublicensing, or using this extension in any business or for-profit context, you must contact the copyright holder (Manel Alcoceba) to negotiate a separate commercial license. Any company or individual wishing to acquire, use, or develop this extension for commercial purposes must offer compensation and obtain explicit permission.
+For commercial use, including but not limited to selling, sublicensing, or using this application in any business or for-profit context, you must contact the copyright holder (Manel Alcoceba) to negotiate a separate commercial license. Any company or individual wishing to acquire, use, or develop this application for commercial purposes must offer compensation and obtain explicit permission.
 
 - **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
 
