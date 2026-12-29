@@ -57,6 +57,7 @@ export default defineConfig(({ mode }) => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,ico,png,webmanifest}'],
           globIgnores: ['og-image.png', 'CNAME'],
+          navigateFallbackDenylist: [/\.(?:txt|xml)$/],
         },
       }),
     ],
