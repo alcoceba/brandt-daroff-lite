@@ -1,10 +1,11 @@
 import { memo, useEffect, useState, type ReactNode } from 'react';
-import { X } from 'lucide-react';
+import { ArrowLeft, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export interface BottomSheetProps {
   open: boolean;
   onClose: () => void;
+  onBack?: () => void;
   title: string;
   children: ReactNode;
   headerAction?: ReactNode;
@@ -25,6 +26,7 @@ function canAnimateExit(): boolean {
 export const BottomSheet = memo(function BottomSheet({
   open,
   onClose,
+  onBack,
   title,
   children,
   headerAction,
@@ -107,17 +109,29 @@ export const BottomSheet = memo(function BottomSheet({
             className="mx-auto mb-2.5 h-1 w-10 shrink-0 rounded-full bg-slate-600/70 light:bg-slate-400 sm:mb-3.5"
           />
 
-          <div className="mb-2.5 flex shrink-0 items-center justify-between gap-2 sm:mb-3.5">
-            <h2 className="text-lg font-bold text-white light:text-slate-950">{title}</h2>
-            <div className="flex items-center gap-2">
+          <div className="mb-3 flex shrink-0 items-center justify-between gap-2 sm:mb-3.5">
+            <div className="flex min-w-0 items-center gap-2">
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  aria-label={t('common.back')}
+                  className="btn-rim-slate flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-200 transition-all hover:text-white light:text-slate-800 light:hover:text-slate-950 active:scale-95"
+                >
+                  <ArrowLeft size={18} />
+                </button>
+              )}
+              <h2 className="truncate text-lg font-bold text-white light:text-slate-950">{title}</h2>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
               {headerAction}
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={t('common.cancel')}
-                className="btn-rim-slate flex h-9 w-9 items-center justify-center rounded-full text-slate-200 transition-all hover:text-white light:text-slate-800 light:hover:text-slate-950 active:scale-95"
+                className="btn-rim-slate flex h-11 w-11 items-center justify-center rounded-full text-slate-200 transition-all hover:text-white light:text-slate-800 light:hover:text-slate-950 active:scale-95"
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
           </div>

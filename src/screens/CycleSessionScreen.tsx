@@ -12,14 +12,6 @@ import type { PositionKind } from '@/types';
 import { triggerCue } from '@/utils/cues';
 import { unlockAudio } from '@/utils/sound';
 
-const GLOW: Record<PositionKind, string> = {
-  sitting: 'bg-yellow-500/25',
-  'lying-right': 'bg-green-500/25',
-  'lying-left': 'bg-green-500/25',
-  rest: 'bg-yellow-500/25',
-  'long-rest': 'bg-red-500/25',
-};
-
 const VT_GLOW_RGBA: Record<PositionKind, string> = {
   sitting: 'rgba(234, 179, 8, 0.22)',
   'lying-right': 'rgba(34, 197, 94, 0.22)',
@@ -68,7 +60,6 @@ export const CycleSessionScreen = memo(function CycleSessionScreen({ onExit }: C
     sessionElapsedSeconds,
   } = useCycleSession({ onExit });
 
-  const glowClass = isPaused ? 'bg-yellow-500/30' : GLOW[position.kind];
   const vtGlowRgba = isPaused ? 'rgba(234, 179, 8, 0.24)' : VT_GLOW_RGBA[position.kind];
 
   useEffect(() => {
@@ -85,18 +76,14 @@ export const CycleSessionScreen = memo(function CycleSessionScreen({ onExit }: C
   }
 
   return (
-    <div className="relative flex min-h-full flex-1 flex-col gap-3 px-3 py-4 sm:gap-4 sm:px-5 sm:py-5">
+    <div className="relative flex min-h-full flex-1 flex-col gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
       <BackdropPortal>
-        <div className="relative mx-auto h-full w-full max-w-[480px]">
-          <div
-            className={`absolute left-1/2 top-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px] transition-all duration-700 animate-glow-drift ${glowClass}`}
-          />
-          {!isPaused && (
-            <div
-              className={`absolute left-1/3 top-2/3 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px] opacity-60 transition-all duration-700 animate-glow-drift-reverse ${glowClass}`}
-            />
-          )}
-        </div>
+        <div
+          style={{
+            background: `radial-gradient(ellipse 85% 52% at 50% 35%, ${vtGlowRgba}, transparent 75%)`,
+          }}
+          className="mx-auto h-full w-full max-w-[480px] transition-all duration-500"
+        />
       </BackdropPortal>
 
       <CycleTopBar

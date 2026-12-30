@@ -92,30 +92,30 @@ export const CycleControls = memo(function CycleControls({
   return (
     <div className="animate-controls-in relative z-10 mt-2 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
       <Button
-        variant={theme.secondary}
+        variant={theme.primary}
         size="md"
         onClick={() => {
           unlockAudio();
           onPauseResume();
         }}
         aria-label={isRunning ? pauseLabel : resumeLabel}
-        className="hover:scale-[1.01] sm:text-lg"
+        className="text-base sm:text-lg"
       >
-        {isRunning ? <Pause size={22} /> : <Play size={22} />}
-        <span className="hidden sm:inline">{isRunning ? pauseLabel : resumeLabel}</span>
+        {isRunning ? <Pause size={20} /> : <Play size={20} />}
+        <span>{isRunning ? pauseLabel : resumeLabel}</span>
       </Button>
       <Button
-        variant={theme.primary}
+        variant="secondary"
         size="md"
         onClick={() => {
           unlockAudio();
           onAdvanceSkip();
         }}
         aria-label={nextLabel}
-        className="hover:scale-[1.01] sm:text-lg"
+        className="text-base sm:text-lg"
       >
-        <ArrowRight size={22} />
-        <span className="hidden sm:inline">{nextLabel}</span>
+        <span>{nextLabel}</span>
+        <ArrowRight size={20} />
       </Button>
     </div>
   );

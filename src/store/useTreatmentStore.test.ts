@@ -11,7 +11,7 @@ describe('useTreatmentStore', () => {
   it('initializes with default state', () => {
     const state = useTreatmentStore.getState();
     expect(state.language).toBe('en');
-    expect(state.theme).toBe('indigo');
+    expect(state.theme).toBe('sand');
     expect(state.config).toEqual(DEFAULT_CONFIG);
     expect(state.settings).toEqual(DEFAULT_SETTINGS);
     expect(state.onboardingComplete).toBe(false);
@@ -55,7 +55,7 @@ describe('useTreatmentStore', () => {
 
     const state = useTreatmentStore.getState();
     expect(state.language).toBe('en');
-    expect(state.theme).toBe('indigo');
+    expect(state.theme).toBe('sand');
     expect(state.config).toEqual(DEFAULT_CONFIG);
     expect(state.settings).toEqual(DEFAULT_SETTINGS);
     expect(state.onboardingComplete).toBe(false);

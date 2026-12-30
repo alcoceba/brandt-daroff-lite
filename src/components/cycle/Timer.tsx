@@ -52,13 +52,7 @@ export const Timer = memo(function Timer({
     <div
       className={`relative grid h-auto w-full max-w-[252px] place-items-center sm:max-w-[288px] timer-container ${className}`}
     >
-      <div
-        aria-hidden="true"
-        style={{ backgroundColor: strokeColor }}
-        className="pointer-events-none absolute inset-6 rounded-full opacity-20 blur-3xl transition-colors duration-500"
-      />
-
-      <svg viewBox={`0 0 ${size} ${size}`} className="relative z-10 h-auto w-full -rotate-90 overflow-visible">
+      <svg viewBox={`0 0 ${size} ${size}`} className="relative z-10 h-auto w-full -rotate-90 overflow-visible drop-shadow-[0_12px_28px_rgba(0,0,0,0.28)] light:drop-shadow-[0_10px_24px_rgba(15,23,42,0.1)]">
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -85,7 +79,6 @@ export const Timer = memo(function Timer({
           strokeLinecap="round"
           strokeDasharray={dashArray}
           strokeDashoffset={dashOffset}
-          style={{ filter: `drop-shadow(0 0 6px color-mix(in srgb, ${strokeColor} 45%, transparent))` }}
           className="transition-[stroke] duration-500"
         />
       </svg>

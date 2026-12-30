@@ -1,7 +1,7 @@
 import { memo, type CSSProperties } from 'react';
 import { Check, Clock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { formatDuration } from '@/utils/format';
+import { formatCompactDuration } from '@/utils/format';
 import { ScreenHeader } from '@/components/core/ScreenHeader';
 import { Button } from '@/components/core/Button';
 import { BackdropPortal } from '@/components/core/BackdropPortal';
@@ -55,16 +55,18 @@ export const SessionCompletionCard = memo(function SessionCompletionCard({
   onDone,
 }: SessionCompletionCardProps) {
   const { t } = useTranslation();
-  const timeLabel = formatDuration(elapsedSeconds);
+  const timeLabel = formatCompactDuration(elapsedSeconds);
 
   return (
     <div className="relative flex min-h-full flex-1 flex-col gap-3 overflow-hidden px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
       <BackdropPortal>
-        <div className="relative mx-auto h-full w-full max-w-[480px]">
-          <div className="absolute left-1/2 top-[28%] h-[28rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/25 blur-[110px] animate-glow-drift" />
-          <div className="absolute left-[26%] top-[18%] h-[20rem] w-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/15 blur-[105px] animate-glow-drift-reverse" />
-          <div className="absolute left-[76%] top-[36%] h-[18rem] w-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400/15 blur-[110px] animate-glow-drift-reverse" />
-        </div>
+        <div
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 48% at 50% 28%, rgba(34, 197, 94, 0.2), transparent 72%)',
+          }}
+          className="mx-auto h-full w-full max-w-[480px]"
+        />
       </BackdropPortal>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
@@ -104,13 +106,9 @@ export const SessionCompletionCard = memo(function SessionCompletionCard({
       />
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-7 text-center">
-        <div className="relative flex items-center justify-center animate-scale-in">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 rounded-full bg-brand-500/25 blur-2xl animate-aura-pulse"
-          />
-          <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-4 border-brand-500/90 bg-slate-950/60 shadow-2xl backdrop-blur-md animate-breathe-brand light:bg-white/90">
-            <Check className="h-14 w-14 text-brand-400 light:text-brand-600" strokeWidth={2.5} />
+        <div className="animate-scale-in rounded-full border border-white/10 bg-white/[0.04] p-2.5 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.55)] light:border-slate-900/10 light:bg-white/60 light:shadow-[0_16px_36px_-12px_rgba(15,23,42,0.16)]">
+          <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-brand-500 bg-gradient-to-b from-slate-900/95 to-slate-950/95 light:border-brand-700 light:from-white light:to-slate-50">
+            <Check className="h-12 w-12 text-brand-400 light:text-brand-700" strokeWidth={2.5} />
           </div>
         </div>
 
@@ -121,15 +119,13 @@ export const SessionCompletionCard = memo(function SessionCompletionCard({
           <p className="mt-2 text-base text-slate-300 light:text-slate-600">{t('cycle.completionBody')}</p>
         </div>
 
-        <div className="inline-flex items-center gap-4 rounded-full border border-brand-500/30 bg-gradient-to-r from-brand-500/15 via-slate-900/65 to-slate-900/65 px-6 py-3.5 shadow-lg backdrop-blur-md light:border-brand-600/30 light:from-brand-500/15 light:via-white/85 light:to-white/85">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-400 light:text-brand-700">
-            <Clock size={20} />
-          </span>
-          <div className="pr-2 text-left">
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 light:text-slate-600">
+        <div className="surface-rim-slate inline-flex items-center gap-3.5 rounded-2xl px-5 py-3">
+          <Clock size={20} className="shrink-0 text-slate-400 light:text-slate-600" />
+          <div className="pr-1 text-left">
+            <span className="block text-xs font-medium text-slate-400 light:text-slate-600">
               {t('cycle.timeInvested')}
             </span>
-            <p className="text-2xl font-extrabold leading-tight tabular-nums text-white light:text-slate-900 sm:text-3xl">
+            <p className="text-2xl font-extrabold leading-tight tabular-nums text-white light:text-slate-900">
               {timeLabel}
             </p>
           </div>

@@ -315,7 +315,7 @@ test.describe('Brandt-Daroff Timer E2E', () => {
     await expect(page.getByRole('dialog')).toBeHidden();
   });
 
-  test('settings sheet handles sound, stacked Install App (native prompt + tabs), and stacked reset drawer', async ({
+  test('settings sheet handles sound, in-place Install App (native prompt + tabs), and in-place reset confirmation', async ({
     page,
   }) => {
     await seedOnboardedState(page);
@@ -325,7 +325,7 @@ test.describe('Brandt-Daroff Timer E2E', () => {
     const settingsDialog = page.getByRole('dialog', { name: 'Configuració' });
     await expect(settingsDialog).toBeVisible();
 
-    await settingsDialog.getByRole('button', { name: /^So\b/i }).click();
+    await settingsDialog.getByRole('switch', { name: /^So\b/i }).click();
     await expect(settingsDialog.getByRole('button', { name: /Provar so/i })).toBeDisabled();
 
     await page.evaluate(() => {
@@ -339,7 +339,7 @@ test.describe('Brandt-Daroff Timer E2E', () => {
     });
 
     await settingsDialog.getByRole('button', { name: /Afegir a la pantalla d'inici/i }).click();
-    const installDialog = page.getByRole('dialog', { name: 'Tingues-la sempre a mà' });
+    const installDialog = page.getByRole('dialog', { name: "Afegir a la pantalla d'inici" });
     await expect(installDialog).toBeVisible();
     await expect(installDialog.getByText(/tres punts/i)).toBeVisible();
     await installDialog.getByRole('tab', { name: /iOS/i }).click();
@@ -397,7 +397,7 @@ test.describe('Brandt-Daroff Timer E2E', () => {
     await seedOnboardedState(page);
     await page.goto('./');
 
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'indigo', { timeout: 5000 });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sand', { timeout: 5000 });
 
     await page.getByRole('button', { name: 'Configuració' }).click();
     const settingsDialog = page.getByRole('dialog', { name: 'Configuració' });

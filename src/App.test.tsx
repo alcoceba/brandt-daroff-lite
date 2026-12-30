@@ -21,23 +21,15 @@ describe('App routing', () => {
     vi.useRealTimers();
   });
 
-  it('shows a splash screen on first render', () => {
+  it('renders single-step intro immediately when onboarding is not complete', () => {
     render(<App />);
-    expect(screen.getByRole('img', { name: 'app.name' })).toBeInTheDocument();
-    expect(screen.queryByText('wizard.disclaimerTitle')).not.toBeInTheDocument();
-  });
-
-  it('renders single-step intro after splash when onboarding is not complete', () => {
-    render(<App />);
-    passSplash();
     expect(screen.getByText('wizard.disclaimerTitle')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'language.title' })).toBeInTheDocument();
   });
 
-  it('renders Home after splash when onboarding is complete', () => {
+  it('renders Home immediately when onboarding is complete', () => {
     useTreatmentStore.getState().completeOnboarding();
     render(<App />);
-    passSplash();
     expect(screen.getByRole('button', { name: 'home.start' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'home.reconfigure' })).toBeInTheDocument();
   });
@@ -109,7 +101,6 @@ describe('App routing', () => {
   it('opens stacked reconfigure sheet and navigates to privacy page from settings sheet', () => {
     useTreatmentStore.getState().completeOnboarding();
     render(<App />);
-    passSplash();
 
     fireEvent.click(screen.getByRole('button', { name: 'home.settings' }));
     const settingsSheet = screen.getByRole('dialog', { name: 'settings.title' });
@@ -128,7 +119,7 @@ describe('App routing', () => {
     render(<App />);
     passSplash();
 
-    expect(document.documentElement.dataset.theme).toBe('indigo');
+    expect(document.documentElement.dataset.theme).toBe('sand');
 
     fireEvent.click(screen.getByRole('button', { name: 'home.settings' }));
     const settingsSheet = screen.getByRole('dialog', { name: 'settings.title' });
@@ -195,8 +186,10 @@ describe('App routing', () => {
       Object.defineProperty(navigator, 'language', { value: navLang, configurable: true });
       useTreatmentStore.getState().fullReset();
       const { unmount } = render(<App />);
-      passSplash();
       expect(useTreatmentStore.getState().language).toBe(expected);
+      if (navLang === 'ca-ES') {
+        fireEvent.click(screen.getByRole('button', { name: /wizard\.disclaimerContinue/i }));
+      }
       unmount();
     }
 

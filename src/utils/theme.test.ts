@@ -36,8 +36,8 @@ describe('applyTheme', () => {
   it('falls back to default theme when given an unknown value and handles missing meta tag', () => {
     document.head.innerHTML = '';
     applyTheme('invalid' as ThemeId);
-    expect(document.documentElement.dataset.theme).toBe('indigo');
-    expect(document.documentElement.dataset.themeMode).toBe('dark');
-    expect(document.body.style.backgroundColor).toBe('rgb(2, 6, 23)');
+    expect(document.documentElement.dataset.theme).toBe('sand');
+    expect(document.documentElement.dataset.themeMode).toBe('light');
+    expect(document.body.style.backgroundColor).toBe('rgb(239, 228, 210)');
   });
 });

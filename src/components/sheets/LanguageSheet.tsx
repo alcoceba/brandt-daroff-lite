@@ -13,19 +13,25 @@ interface LanguageSheetProps {
   nested?: boolean;
 }
 
-export const LanguageSheet = memo(function LanguageSheet({
-  open,
+interface LanguageSheetBodyProps {
+  currentLanguage: Language;
+  onSelect: (code: Language) => void;
+  onDone: () => void;
+  resetKey?: boolean;
+}
+
+export const LanguageSheetBody = memo(function LanguageSheetBody({
   currentLanguage,
   onSelect,
-  onClose,
-  nested = false,
-}: LanguageSheetProps) {
+  onDone,
+  resetKey = true,
+}: LanguageSheetBodyProps) {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    if (!open) setQuery('');
-  }, [open]);
+    if (!resetKey) setQuery('');
+  }, [resetKey]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -39,10 +45,10 @@ export const LanguageSheet = memo(function LanguageSheet({
   }, [query]);
 
   return (
-    <BottomSheet open={open} onClose={onClose} title={t('language.title')} nested={nested}>
+    <>
       <div className="relative mb-3 shrink-0">
         <Search
-          size={15}
+          size={16}
           aria-hidden="true"
           className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
         />
@@ -52,11 +58,11 @@ export const LanguageSheet = memo(function LanguageSheet({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('language.searchPlaceholder')}
           aria-label={t('language.searchPlaceholder')}
-          className="w-full rounded-xl border border-slate-700/70 bg-slate-950/60 py-2.5 pl-9 pr-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-brand-500/70 light:border-slate-400/70 light:bg-white light:text-slate-950 light:placeholder-slate-500"
+          className="w-full rounded-xl border border-slate-700/70 bg-slate-950/60 py-2.5 pl-10 pr-3.5 text-base text-white placeholder-slate-500 outline-none transition-colors focus:border-brand-500/70 light:border-slate-400/70 light:bg-white light:text-slate-950 light:placeholder-slate-500"
         />
       </div>
 
-      <ul className="flex max-h-[45dvh] flex-col gap-1.5 overflow-y-auto pr-0.5">
+      <ul className="flex h-[45dvh] flex-col gap-1.5 overflow-y-auto pb-4">
         {filtered.length === 0 ? (
           <li className="py-6 text-center text-sm text-slate-400 light:text-slate-700">
             {t('language.noResults')}
@@ -70,7 +76,7 @@ export const LanguageSheet = memo(function LanguageSheet({
                   type="button"
                   onClick={() => {
                     onSelect(code);
-                    onClose();
+                    onDone();
                   }}
                   aria-pressed={active}
                   className={`flex min-h-[48px] w-full items-center justify-between rounded-xl border px-3.5 text-sm font-semibold transition-all active:scale-[0.99] ${
@@ -83,7 +89,7 @@ export const LanguageSheet = memo(function LanguageSheet({
                   {active ? (
                     <Check size={17} className="text-brand-400 light:text-brand-700" />
                   ) : (
-                    <span className="text-[11px] font-bold uppercase text-slate-500 light:text-slate-600">
+                    <span className="text-xs font-semibold uppercase text-slate-500 light:text-slate-600">
                       {code}
                     </span>
                   )}
@@ -93,6 +99,27 @@ export const LanguageSheet = memo(function LanguageSheet({
           })
         )}
       </ul>
+    </>
+  );
+});
+
+export const LanguageSheet = memo(function LanguageSheet({
+  open,
+  currentLanguage,
+  onSelect,
+  onClose,
+  nested = false,
+}: LanguageSheetProps) {
+  const { t } = useTranslation();
+
+  return (
+    <BottomSheet open={open} onClose={onClose} title={t('language.title')} nested={nested}>
+      <LanguageSheetBody
+        currentLanguage={currentLanguage}
+        onSelect={onSelect}
+        onDone={onClose}
+        resetKey={open}
+      />
     </BottomSheet>
   );
 });

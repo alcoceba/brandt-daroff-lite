@@ -98,13 +98,10 @@ describe('CycleSessionScreen', () => {
     expect(screen.getByRole('button', { name: 'cycle.next' })).toBeInTheDocument();
   });
 
-  it('triggers iris pulse, ring bloom, and directional 3D medallion flip across step changes', () => {
+  it('triggers ring bloom and directional 3D medallion flip across step changes', () => {
     const { container } = render(<CycleSessionScreen onExit={onExit} />);
 
-    expect(container.querySelector('.animate-step-iris-wave')).toBeNull();
-
     fireEvent.click(screen.getByRole('button', { name: /cycle\.start/i }));
-    expect(container.querySelector('.animate-step-iris-wave')).toBeInTheDocument();
     expect(container.querySelector('.animate-medallion-flip-right')).toBeInTheDocument();
     expect(container.querySelector('.animate-timer-bloom')).toBeInTheDocument();
 

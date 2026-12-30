@@ -61,14 +61,14 @@ export const HomeScreen = memo(function HomeScreen({
 
         <div className="flex items-center gap-2">
           <Button
-            variant={soundEnabled ? 'success' : 'secondary'}
+            variant="secondary"
             size="icon"
             onClick={handleToggleSound}
             aria-label={soundEnabled ? t('cycle.mute') : t('cycle.unmute')}
             aria-pressed={soundEnabled}
           >
             {soundEnabled ? (
-              <Volume2 size={20} className="text-brand-400 light:text-brand-600" />
+              <Volume2 size={20} />
             ) : (
               <VolumeX size={20} className="text-slate-400 light:text-slate-500" />
             )}
@@ -89,59 +89,59 @@ export const HomeScreen = memo(function HomeScreen({
         <div className="relative flex items-center justify-center">
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute -inset-5 rounded-full opacity-75 blur-[28px] ${
-              pausedSession ? 'hero-ai-aura-paused' : 'hero-ai-aura'
+            className={`pointer-events-none absolute -inset-4 rounded-full opacity-20 blur-2xl light:opacity-15 ${
+              pausedSession ? 'bg-amber-400' : 'bg-brand-500'
             }`}
           />
 
-          <button
-            type="button"
-            data-iris-origin=""
-            onClick={onStartTimer}
-            aria-label={pausedSession ? t('home.resume') : t('home.start')}
-            className="group relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full p-[5px] shadow-[0_14px_40px_rgba(0,0,0,0.55)] light:shadow-[0_14px_36px_rgba(15,23,42,0.22)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] sm:h-52 sm:w-52"
-          >
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute inset-[-20%] ${
-                pausedSession ? 'hero-ai-ring-paused' : 'hero-ai-ring'
+          <div className="relative rounded-full border border-white/10 bg-white/[0.04] p-2.5 shadow-[0_24px_56px_-16px_rgba(0,0,0,0.65)] light:border-slate-900/10 light:bg-white/60 light:shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)]">
+            <button
+              type="button"
+              data-iris-origin=""
+              onClick={onStartTimer}
+              aria-label={pausedSession ? t('home.resume') : t('home.start')}
+              className={`group relative flex h-48 w-48 items-center justify-center rounded-full border-[4px] bg-gradient-to-b from-slate-900/95 to-slate-950/95 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97] light:from-white light:to-slate-50 light:text-slate-950 light:shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] sm:h-52 sm:w-52 ${
+                pausedSession
+                  ? 'border-amber-400 light:border-amber-600'
+                  : 'border-brand-500 light:border-brand-700'
               }`}
-            />
-            <span className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-1.5 rounded-full bg-slate-950/90 text-white backdrop-blur-md light:bg-white light:text-slate-950">
-              <Play
-                size={40}
-                fill="currentColor"
-                className="translate-x-0.5 text-white transition-transform duration-200 group-hover:scale-105 light:text-slate-950"
-              />
-              <span className="text-base font-extrabold uppercase tracking-[0.14em] text-white light:text-slate-950">
-                {pausedSession ? t('home.resumeShort') : t('home.startShort')}
+            >
+              <span className="flex flex-col items-center justify-center gap-1.5">
+                <Play
+                  size={40}
+                  fill="currentColor"
+                  className="translate-x-0.5 text-white transition-transform duration-200 group-hover:scale-105 light:text-slate-950"
+                />
+                <span className="text-lg font-bold tracking-tight text-white light:text-slate-950">
+                  {pausedSession ? t('home.resumeShort') : t('home.startShort')}
+                </span>
+                {pausedSession ? (
+                  <span className="text-xs font-semibold tabular-nums text-amber-300 light:text-amber-800">
+                    {t('home.pausedCycleSummary', {
+                      x: pausedSession.cycleIndex + 1,
+                      total: config.cyclesPerSession,
+                      time: pausedTimeLabel,
+                    })}
+                  </span>
+                ) : (
+                  <span className="text-xs font-medium tabular-nums text-slate-400 light:text-slate-600">
+                    {t('home.sessionSummary', {
+                      time: formatCompactDuration(estimatedSeconds),
+                      cycles: config.cyclesPerSession,
+                    })}
+                  </span>
+                )}
               </span>
-              {pausedSession ? (
-                <span className="text-xs font-semibold tabular-nums text-amber-300 light:text-amber-800">
-                  {t('home.pausedCycleSummary', {
-                    x: pausedSession.cycleIndex + 1,
-                    total: config.cyclesPerSession,
-                    time: pausedTimeLabel,
-                  })}
-                </span>
-              ) : (
-                <span className="text-xs font-semibold tabular-nums text-slate-400 light:text-slate-700">
-                  {t('home.sessionSummary', {
-                    time: formatCompactDuration(estimatedSeconds),
-                    cycles: config.cyclesPerSession,
-                  })}
-                </span>
-              )}
-            </span>
-          </button>
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-col items-center gap-2.5">
           {pausedSession && (
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-100 shadow-sm backdrop-blur-md light:border-amber-500/45 light:bg-amber-100/85 light:text-amber-900">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-1.5 text-sm font-semibold text-amber-100 light:border-amber-500/45 light:bg-amber-100/85 light:text-amber-900">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)] light:bg-amber-500"
+                className="h-2 w-2 rounded-full bg-amber-400 light:bg-amber-500"
               />
               <span>{t('home.pausedPhase', { phase: t(pausedPhaseKey) })}</span>
             </div>
@@ -166,7 +166,7 @@ export const HomeScreen = memo(function HomeScreen({
               onClick={onEditConfig}
               aria-label={t('home.reconfigure')}
             >
-              <SlidersHorizontal size={14} className="shrink-0 text-brand-400 light:text-brand-600" />
+              <SlidersHorizontal size={14} className="shrink-0 text-slate-400 light:text-slate-600" />
               <span>{t('home.reconfigure')}</span>
             </Button>
           </div>

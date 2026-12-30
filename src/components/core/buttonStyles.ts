@@ -11,7 +11,7 @@ export type ButtonVariant =
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 export const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'btn-rim-gyr font-bold text-white light:text-slate-950',
+  primary: 'btn-rim-gyr font-bold text-white',
   secondary:
     'btn-rim-slate font-semibold text-slate-200 hover:text-white light:text-slate-900 light:hover:text-slate-950',
   success:

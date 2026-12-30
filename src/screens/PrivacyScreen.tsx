@@ -11,7 +11,6 @@ import { useTranslation } from 'react-i18next';
 import { GitHubIcon } from '@/components/core/GitHubIcon';
 import { ScreenHeader } from '@/components/core/ScreenHeader';
 import { SurfaceCard } from '@/components/core/SurfaceCard';
-import { StoragePrivacyNotice } from '@/components/core/StoragePrivacyNotice';
 
 interface PrivacyScreenProps {
   onBack: () => void;
@@ -41,12 +40,11 @@ export const PrivacyScreen = memo(function PrivacyScreen({ onBack }: PrivacyScre
           </div>
         </SurfaceCard>
 
-        <SurfaceCard tone="green" icon={<Lock size={18} />} title={t('legal.privacyTitle')}>
+        <SurfaceCard tone="slate" icon={<Lock size={18} />} title={t('legal.privacyTitle')}>
           <div className="mt-3 space-y-2 text-xs leading-relaxed text-slate-300 light:text-slate-700 sm:text-sm">
             <p>{t('legal.privacyBody1')}</p>
             <p>{t('legal.privacyBody2')}</p>
           </div>
-          <StoragePrivacyNotice className="mt-3" />
         </SurfaceCard>
 
         <SurfaceCard
@@ -60,7 +58,7 @@ export const PrivacyScreen = memo(function PrivacyScreen({ onBack }: PrivacyScre
         </SurfaceCard>
 
         <SurfaceCard
-          tone="amber"
+          tone="slate"
           icon={<MessageSquareHeart size={18} />}
           title={t('legal.feedbackTitle')}
         >

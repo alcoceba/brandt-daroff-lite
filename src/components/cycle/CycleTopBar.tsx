@@ -32,20 +32,20 @@ export const CycleTopBar = memo(function CycleTopBar({
       rightAction={
         <div className="ml-auto flex items-center gap-2">
           <Button
-            variant={soundEnabled ? 'success' : 'secondary'}
+            variant="secondary"
             size="icon"
             onClick={onToggleSound}
             aria-label={soundEnabled ? muteLabel : unmuteLabel}
             aria-pressed={soundEnabled}
           >
             {soundEnabled ? (
-              <Volume2 size={20} className="text-brand-400 light:text-brand-600" />
+              <Volume2 size={20} />
             ) : (
               <VolumeX size={20} className="text-slate-400 light:text-slate-500" />
             )}
           </Button>
           <Button
-            variant="danger"
+            variant="secondary"
             size="icon"
             onClick={onReset}
             aria-label={resetLabel}

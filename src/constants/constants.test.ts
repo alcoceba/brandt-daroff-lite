@@ -27,7 +27,7 @@ describe('constants', () => {
   });
 
   it('defines 8 selectable themes with helpers', () => {
-    expect(DEFAULT_THEME).toBe('indigo');
+    expect(DEFAULT_THEME).toBe('sand');
     expect(THEMES.map((t) => t.id)).toEqual([
       'indigo',
       'emerald',
@@ -46,7 +46,7 @@ describe('constants', () => {
     expect(getThemeOption('ocean').mode).toBe('dark');
     expect(getThemeOption('light').mode).toBe('light');
     expect(getThemeOption('sand').labelKey).toBe('theme.sand');
-    expect(getThemeOption('unknown' as ThemeId).id).toBe('indigo');
+    expect(getThemeOption('unknown' as ThemeId).id).toBe('sand');
   });
 
   it('provides Brandt-Daroff default timer values', () => {

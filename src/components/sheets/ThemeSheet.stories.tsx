@@ -36,6 +36,6 @@ function InteractiveThemeSheet({ initialTheme }: { initialTheme: ThemeId }) {
 
 export const Interactive: Story = {
   render: (_args, { globals }) => (
-    <InteractiveThemeSheet initialTheme={(globals.theme as ThemeId | undefined) ?? 'indigo'} />
+    <InteractiveThemeSheet initialTheme={(globals.theme as ThemeId | undefined) ?? 'sand'} />
   ),
 };

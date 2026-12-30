@@ -13,7 +13,7 @@ const ICON_BADGE_CLASS: Record<SurfaceTone, string> = {
   amber: 'border-amber-400/30 bg-amber-500/15 text-amber-400 light:border-amber-500/35 light:text-amber-700',
   red: 'border-red-400/30 bg-red-500/15 text-red-400 light:border-red-500/35 light:text-red-700',
   green: 'border-brand-400/30 bg-brand-500/15 text-brand-400 light:border-brand-600/35 light:text-brand-700',
-  slate: 'border-sky-400/30 bg-sky-500/15 text-sky-400 light:border-sky-500/35 light:text-sky-700',
+  slate: 'border-slate-500/30 bg-slate-500/10 text-slate-300 light:border-slate-400/40 light:bg-slate-200/60 light:text-slate-700',
 };
 
 interface SurfaceCardProps {

@@ -11,7 +11,7 @@ export interface ThemeOption {
   themeColor: string;
 }
 
-export const DEFAULT_THEME: ThemeId = 'indigo';
+export const DEFAULT_THEME: ThemeId = 'sand';
 
 export const THEMES: readonly ThemeOption[] = [
   {
@@ -101,5 +101,9 @@ export function isValidTheme(value: unknown): value is ThemeId {
 }
 
 export function getThemeOption(id: ThemeId): ThemeOption {
-  return THEMES.find((item) => item.id === id) ?? THEMES[0];
+  return (
+    THEMES.find((item) => item.id === id) ??
+    THEMES.find((item) => item.id === DEFAULT_THEME) ??
+    THEMES[0]
+  );
 }

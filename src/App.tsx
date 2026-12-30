@@ -7,7 +7,6 @@ import { useTreatmentStore } from '@/store/useTreatmentStore';
 import { WizardScreen } from '@/screens/WizardScreen';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { CycleSessionScreen } from '@/screens/CycleSessionScreen';
-import { SplashScreen } from '@/screens/SplashScreen';
 import { PrivacyScreen } from '@/screens/PrivacyScreen';
 import { SettingsSheet } from '@/components/sheets/SettingsSheet';
 import { ReconfigureSheet } from '@/components/sheets/ReconfigureSheet';
@@ -107,7 +106,6 @@ export default function App() {
   const onboardingComplete = useTreatmentStore((s) => s.onboardingComplete);
 
   const initialPrivacy = isPrivacyHash(window.location.hash);
-  const [splashDone, setSplashDone] = useState(initialPrivacy);
   const [route, setRoute] = useState<Route>(
     initialPrivacy ? 'privacy' : onboardingComplete ? 'home' : 'wizard',
   );
@@ -143,7 +141,6 @@ export default function App() {
     const onHashChange = () => {
       if (isPrivacyHash(window.location.hash)) {
         setActiveSheet('none');
-        setSplashDone(true);
         if (routeRef.current !== 'privacy') {
           returnRouteRef.current = routeRef.current;
         }
@@ -178,23 +175,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (splashDone) return;
-    const timer = setTimeout(() => {
-      runScreenTransition('fade', () => {
-        setTransitionDir('fade');
-        setSplashDone(true);
-        if (routeRef.current === 'home' && onboardingComplete && !feedbackCheckedRef.current) {
-          feedbackCheckedRef.current = true;
-          const nextFeedback = useTreatmentStore.getState().incrementFeedbackOpenCount();
-          if (shouldAutoOpenFeedback(nextFeedback)) {
-            setFeedbackAutoOpened(true);
-            setActiveSheet('feedback');
-          }
-        }
-      });
-    }, 1200);
-    return () => clearTimeout(timer);
-  }, [splashDone, onboardingComplete]);
+    if (routeRef.current !== 'home' || !onboardingComplete || feedbackCheckedRef.current) return;
+    feedbackCheckedRef.current = true;
+    const nextFeedback = useTreatmentStore.getState().incrementFeedbackOpenCount();
+    if (!shouldAutoOpenFeedback(nextFeedback)) return;
+    const timer = window.setTimeout(() => {
+      setFeedbackAutoOpened(true);
+      setActiveSheet('feedback');
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [onboardingComplete]);
 
   useEffect(() => {
     void i18n.changeLanguage(language);
@@ -206,14 +196,13 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    if (!splashDone) return;
     if (isFirstRoute.current) {
       isFirstRoute.current = false;
       return;
     }
     const basePath = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '');
     trackPageView(`${basePath}/#${route}`, `Brandt-Daroff Timer — ${route}`);
-  }, [route, splashDone]);
+  }, [route]);
 
   const handleStartTimer = () => {
     unlockAudio();
@@ -221,14 +210,6 @@ export default function App() {
     document.documentElement.style.setProperty('--vt-timer-glow', 'rgba(234, 179, 8, 0.22)');
     navigateTo('cycle', 'iris-in');
   };
-
-  if (!splashDone) {
-    return (
-      <AppLayout hideFooter>
-        <SplashScreen />
-      </AppLayout>
-    );
-  }
 
   let screen: React.ReactNode;
   switch (route) {

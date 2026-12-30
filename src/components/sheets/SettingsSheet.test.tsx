@@ -39,13 +39,15 @@ describe('SettingsSheet', () => {
     expect(testBtn).toBeEnabled();
     fireEvent.click(testBtn);
 
-    const soundBtn = screen.getByRole('button', { name: /settings\.sound/i });
-    fireEvent.click(soundBtn);
+    const soundSwitch = screen.getByRole('switch', { name: /settings\.sound/i });
+    expect(soundSwitch).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(soundSwitch);
     expect(useTreatmentStore.getState().settings.sound).toBe(false);
     expect(testBtn).toBeDisabled();
 
-    const vibBtn = screen.getByRole('button', { name: /settings\.vibration/i });
-    fireEvent.click(vibBtn);
+    const vibSwitch = screen.getByRole('switch', { name: /settings\.vibration/i });
+    expect(vibSwitch).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(vibSwitch);
     expect(useTreatmentStore.getState().settings.vibration).toBe(false);
   });
 

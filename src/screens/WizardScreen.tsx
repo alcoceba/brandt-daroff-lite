@@ -1,5 +1,5 @@
 import { memo, useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown, Globe, Lock, Palette, ShieldAlert } from 'lucide-react';
+import { ChevronDown, Globe, Lock, Palette, ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import i18n from '@/i18n';
 import type { Language } from '@/types';
@@ -68,16 +68,14 @@ export const WizardScreen = memo(function WizardScreen({
               icon={<ShieldAlert size={18} />}
               title={t('wizard.disclaimerTitle')}
               headingAs="h1"
-              className="w-full p-5 backdrop-blur-md"
+              className="w-full p-5"
             >
               <p className="mt-3 text-sm leading-relaxed text-slate-200/90 light:text-slate-700">
                 {t('wizard.disclaimerShortBody')}
               </p>
 
               <div className="mt-4 flex items-center gap-2.5 border-t border-slate-700/50 pt-3.5 text-xs font-medium text-slate-300/90 light:border-slate-300/70 light:text-slate-600">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-400 light:text-brand-700">
-                  <Lock size={12} />
-                </span>
+                <Lock size={14} className="shrink-0 text-slate-400 light:text-slate-600" />
                 <span>{t('wizard.storagePrivacyShort')}</span>
               </div>
             </SurfaceCard>
@@ -90,9 +88,6 @@ export const WizardScreen = memo(function WizardScreen({
               className="text-base sm:text-lg"
             >
               <span>{t('wizard.disclaimerContinue')}</span>
-              <span className="animate-arrow-bounce text-brand-400 light:text-brand-600">
-                <ArrowRight size={18} />
-              </span>
             </Button>
           </div>
         </div>
@@ -106,7 +101,7 @@ export const WizardScreen = memo(function WizardScreen({
             aria-haspopup="dialog"
             aria-expanded={activeSheet === 'language'}
           >
-            <Globe size={15} className="text-brand-400 light:text-brand-600" />
+            <Globe size={15} className="text-slate-400 light:text-slate-600" />
             <span>{activeLang?.label ?? selectedLanguage.toUpperCase()}</span>
             <ChevronDown size={14} className="text-slate-400 light:text-slate-500" />
           </Button>
@@ -119,7 +114,7 @@ export const WizardScreen = memo(function WizardScreen({
             aria-haspopup="dialog"
             aria-expanded={activeSheet === 'theme'}
           >
-            <Palette size={15} className="text-violet-400 light:text-violet-600" />
+            <Palette size={15} className="text-slate-400 light:text-slate-600" />
             <span>{activeTheme ? t(activeTheme.labelKey) : t('theme.title')}</span>
             <ChevronDown size={14} className="text-slate-400 light:text-slate-500" />
           </Button>

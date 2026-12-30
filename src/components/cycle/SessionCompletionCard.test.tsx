@@ -14,7 +14,7 @@ describe('SessionCompletionCard', () => {
     expect(screen.getByText('cycle.title')).toBeInTheDocument();
     expect(screen.getByText('cycle.completionTitle')).toBeInTheDocument();
     expect(screen.getByText('cycle.completionBody')).toBeInTheDocument();
-    expect(screen.getByText('10:15')).toBeInTheDocument();
+    expect(screen.getByText('10m 15s')).toBeInTheDocument();
   });
 
   it('calls onDone when the done button is clicked', () => {

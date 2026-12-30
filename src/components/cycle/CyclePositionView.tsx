@@ -26,14 +26,6 @@ const MEDALLION_CLASS: Record<PositionKind, string> = {
   'long-rest': 'btn-rim-red',
 };
 
-const WAVE_COLOR: Record<PositionKind, string> = {
-  sitting: '#facc15',
-  'lying-right': '#22c55e',
-  'lying-left': '#22c55e',
-  rest: '#facc15',
-  'long-rest': '#ef4444',
-};
-
 const FLIP_CLASS: Record<PositionKind, string> = {
   sitting: 'animate-medallion-flip-up',
   'lying-right': 'animate-medallion-flip-right',
@@ -75,7 +67,6 @@ export const CyclePositionView = memo(function CyclePositionView({
   }
 
   const medallionClass = isPaused ? 'btn-rim-amber' : MEDALLION_CLASS[position.kind];
-  const waveColor = isPaused ? '#facc15' : WAVE_COLOR[position.kind];
   const flipAnim = stepMeta.changed ? FLIP_CLASS[position.kind] : '';
   const labelAnim = stepMeta.changed ? 'animate-step-label-in' : '';
   const timerAnim = stepMeta.changed
@@ -87,18 +78,6 @@ export const CyclePositionView = memo(function CyclePositionView({
 
   return (
     <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-5">
-      {stepMeta.changed && !isTransition && (
-        <div
-          key={`wave-${stepMeta.seq}`}
-          aria-hidden="true"
-          style={{
-            borderColor: waveColor,
-            boxShadow: `0 0 28px 4px ${waveColor}88, inset 0 0 22px ${waveColor}44`,
-          }}
-          className="animate-step-iris-wave pointer-events-none absolute left-1/2 top-[54%] z-0 h-44 w-44 rounded-full border-2 sm:h-52 sm:w-52"
-        />
-      )}
-
       <div className="relative z-10 [perspective:700px]">
         <div
           key={`med-${stepMeta.seq}`}
@@ -131,9 +110,9 @@ export const CyclePositionView = memo(function CyclePositionView({
           </div>
 
           <div
-            className={`relative z-10 inline-flex flex-col items-center gap-2 rounded-3xl border border-slate-700/50 bg-slate-950/55 px-6 py-3 text-center shadow-lg backdrop-blur-md light:border-slate-400/50 light:bg-white light:shadow-slate-900/15 ${pillAnim}`}
+            className={`relative z-10 inline-flex flex-col items-center gap-2 rounded-2xl border border-slate-700/50 bg-slate-950/65 px-5 py-2.5 text-center light:border-slate-400/50 light:bg-white ${pillAnim}`}
           >
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-300 light:text-slate-800">
+            <p className="text-xs font-semibold text-slate-300 light:text-slate-700">
               {cycleLabel}
             </p>
             <CycleProgressDots
