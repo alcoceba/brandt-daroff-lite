@@ -1,0 +1,18 @@
+# Brandt-Daroff Timer (`brandt-daroff-lite`)
+
+> A lightweight, offline-first Progressive Web App (PWA) interval timer for Brandt-Daroff-type exercises, with configurable durations, audio and vibration cues, and 15 languages. Strictly an interval timer — not a medical app.
+
+## Key Facts
+
+- **Type**: Frontend-only, installable offline PWA (no backend, no accounts, no session history).
+- **Non-medical disclaimer**: Not a medical app or medical device; provides no medical advice, diagnosis, monitoring, or treatment.
+- **Default intervals**: 5 cycles · 30s right side · 30s short rest · 30s left side · 2m long rest between cycles (all editable).
+- **Languages**: English (`en`), Català (`ca`), Castellano (`es`), Euskara (`eu`), Galego (`gl`), Français (`fr`), Deutsch (`de`), Português (`pt`), Italiano (`it`), Nederlands (`nl`), Polski (`pl`), 中文 (`zh`), 日本語 (`ja`), 한국어 (`ko`), हिन्दी (`hi`).
+- **Privacy**: Local preferences in `localStorage`, cookie-free visit counts via GoatCounter (`brand-daroff.goatcounter.com`), and optional anonymous 4-level rating votes.
+
+## Resources
+
+- [Live Application](https://brandtdaroff.app/): Main offline interval timer PWA.
+- [Full Documentation for LLMs](https://brandtdaroff.app/llms-full.txt): Complete structured specification, phase timings, privacy details, and architecture.
+- [Privacy Policy & Legal Notice](https://brandtdaroff.app/#privacy): In-app privacy notice covering local storage, GoatCounter, and optional anonymous feedback.
+- [Source Code (GitHub)](https://github.com/alcoceba/brandt-daroff-lite): Open-source repository under CC-BY-NC-4.0.

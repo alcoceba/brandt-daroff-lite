@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="sand" data-theme-mode="light" style="color-scheme: light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#efe4d2" />
+    <title>Brandt-Daroff Timer — Offline Interval Timer</title>
+    <meta
+      name="description"
+      content="Lightweight offline interval timer for Brandt-Daroff-type exercises with configurable durations and audio/vibration cues in 15 languages. Strictly a timer — not a medical app."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://brandtdaroff.app/" />
+    <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM Context" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Brandt-Daroff Timer" />
+    <meta property="og:title" content="Brandt-Daroff Timer — Offline Interval Timer" />
+    <meta
+      property="og:description"
+      content="Configurable offline PWA interval timer with audio & vibration cues in 15 languages. Strictly a timer — not a medical app."
+    />
+    <meta property="og:url" content="https://brandtdaroff.app/" />
+    <meta property="og:image" content="https://brandtdaroff.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Brandt-Daroff Timer — Offline Interval Timer PWA" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Brandt-Daroff Timer — Offline Interval Timer" />
+    <meta
+      name="twitter:description"
+      content="Configurable offline PWA interval timer with audio & vibration cues. Not a medical app."
+    />
+    <meta name="twitter:image" content="https://brandtdaroff.app/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Brandt-Daroff Timer",
+        "alternateName": "brandt-daroff-lite",
+        "url": "https://brandtdaroff.app/",
+        "description": "Lightweight, offline-first PWA interval timer for Brandt-Daroff-type exercises with configurable durations and audio/vibration cues. Not a medical app.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and Web Audio API for sound cues",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "ca", "es", "eu", "gl", "fr", "de", "pt", "it", "nl", "pl", "zh", "ja", "ko", "hi"],
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "codeRepository": "https://github.com/alcoceba/brandt-daroff-lite",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    </script>
+
+    <script data-goatcounter="https://brand-daroff.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('brandt-daroff-lite-store');
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          var theme = parsed && parsed.state && parsed.state.theme;
+          var allowed = {
+            indigo: { color: '#020617', mode: 'dark' },
+            emerald: { color: '#020617', mode: 'dark' },
+            ocean: { color: '#020617', mode: 'dark' },
+            amber: { color: '#020617', mode: 'dark' },
+            purple: { color: '#020617', mode: 'dark' },
+            neutral: { color: '#09090b', mode: 'dark' },
+            light: { color: '#dce6f5', mode: 'light' },
+            sand: { color: '#efe4d2', mode: 'light' },
+          };
+          if (theme && allowed[theme]) {
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.dataset.themeMode = allowed[theme].mode;
+            document.documentElement.style.colorScheme = allowed[theme].mode;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', allowed[theme].color);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-C0fxljhC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BJ2jIQeE.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width:480px;margin:2rem auto;padding:1.5rem;font-family:system-ui,sans-serif;color:#0f172a">
+        <h1>Brandt-Daroff Timer</h1>
+        <p>
+          Lightweight offline interval timer for Brandt-Daroff-type exercises with configurable durations
+          (default: 5 cycles, 30s per side, 30s short rest, 2m long rest) and audio/vibration cues.
+        </p>
+        <p><strong>Notice:</strong> This is strictly an interval timer and not a medical app. JavaScript is required to run the timer.</p>
+      </main>
+    </noscript>
+  </body>
+</html>
