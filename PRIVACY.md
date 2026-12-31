@@ -20,7 +20,7 @@ _Last updated: 2026-12-26_
 - If you explicitly submit a rating (*Great*, *Good*, *Okay*, or *Poor*) via the Feedback dialog, a single anonymous `POST` request is sent containing **only**:
   - `rating`: `"great" | "good" | "okay" | "bad"`
   - `version`: application version (e.g. `"0.1.0"`)
-  - `browser`: browser family (`"chrome-web" | "firefox-web" | "safari-web" | "edge-web" | "other-web"`)
+  - `browser`: browser family (`"chrome" | "firefox" | "safari" | "edge" | "other"`)
 - **No free-text input, IP address, `User-Agent`, `Referer`, cookies, user IDs, or per-vote timestamps are read, logged, or stored.** Only aggregate integer counters are incremented.
 - The Worker source code is open source in [`packages/feedback-worker/`](packages/feedback-worker/).
 

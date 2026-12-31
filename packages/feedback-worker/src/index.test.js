@@ -28,15 +28,19 @@ function createMemoryKv(initial = {}) {
   };
 }
 
-test('validateVotePayload accepts valid payload and rejects unknown/invalid fields', () => {
+test('validateVotePayload accepts valid payload, normalizes legacy -web suffix, and rejects unknown/invalid fields', () => {
   assert.deepEqual(
-    validateVotePayload({ rating: 'great', version: '0.1.0', browser: 'chrome-web' }),
-    { ok: true, value: { rating: 'great', version: '0.1.0', browser: 'chrome-web' } },
+    validateVotePayload({ rating: 'great', version: '0.1.0', browser: 'chrome' }),
+    { ok: true, value: { rating: 'great', version: '0.1.0', browser: 'chrome' } },
+  );
+  assert.deepEqual(
+    validateVotePayload({ rating: 'great', version: '0.1.0', browser: 'firefox-web' }),
+    { ok: true, value: { rating: 'great', version: '0.1.0', browser: 'firefox' } },
   );
   assert.equal(validateVotePayload(null).ok, false);
-  assert.equal(validateVotePayload({ rating: 'great', version: '0.1.0', browser: 'chrome-web', extra: 1 }).ok, false);
-  assert.equal(validateVotePayload({ rating: 'nope', version: '0.1.0', browser: 'chrome-web' }).ok, false);
-  assert.equal(validateVotePayload({ rating: 'great', version: 'bad', browser: 'chrome-web' }).ok, false);
+  assert.equal(validateVotePayload({ rating: 'great', version: '0.1.0', browser: 'chrome', extra: 1 }).ok, false);
+  assert.equal(validateVotePayload({ rating: 'nope', version: '0.1.0', browser: 'chrome' }).ok, false);
+  assert.equal(validateVotePayload({ rating: 'great', version: 'bad', browser: 'chrome' }).ok, false);
   assert.equal(validateVotePayload({ rating: 'great', version: '0.1.0', browser: 'ie' }).ok, false);
 });
 
@@ -56,7 +60,7 @@ test('POST /vote increments version and month counters and GET /stats returns ag
   const voteReq = new Request('https://example.dev/vote', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ rating: 'great', version: '0.1.0', browser: 'safari-web' }),
+    body: JSON.stringify({ rating: 'great', version: '0.1.0', browser: 'safari' }),
   });
   const voteRes = await worker.fetch(voteReq, env);
   assert.equal(voteRes.status, 200);
@@ -64,7 +68,7 @@ test('POST /vote increments version and month counters and GET /stats returns ag
   const { versionKey, monthKey } = buildCounterKeys({
     rating: 'great',
     version: '0.1.0',
-    browser: 'safari-web',
+    browser: 'safari',
   });
   assert.equal(await kv.get(versionKey), '1');
   assert.equal(await kv.get(monthKey), '1');
@@ -85,7 +89,7 @@ test('POST /vote increments version and month counters and GET /stats returns ag
   assert.equal(stats.totals.total, 1);
 });
 
-test('health, 404, and collectStats work as expected', async () => {
+test('health, 404, and collectStats work as expected and merge legacy -web keys', async () => {
   const healthRes = await worker.fetch(new Request('https://example.dev/health'), {});
   assert.equal(healthRes.status, 200);
 
@@ -93,10 +97,12 @@ test('health, 404, and collectStats work as expected', async () => {
   assert.equal(notFoundRes.status, 404);
 
   const kv = createMemoryKv({
-    [`v1:${APP_ID}:0.1.0:chrome-web:good`]: '3',
-    [`v1:${APP_ID}:month:2026-12:good`]: '3',
+    [`v1:${APP_ID}:0.1.0:chrome:good`]: '3',
+    [`v1:${APP_ID}:0.1.0:chrome-web:good`]: '2',
+    [`v1:${APP_ID}:month:2026-12:good`]: '5',
   });
   const stats = await collectStats(kv);
-  assert.equal(stats.totals.good, 3);
-  assert.equal(aggregateStats([[`v1:${APP_ID}:0.1.0:chrome-web:bad`, '2']]).totals.bad, 2);
+  assert.equal(stats.totals.good, 5);
+  assert.equal(stats.byVersion['0.1.0'].chrome.good, 5);
+  assert.equal(aggregateStats([[`v1:${APP_ID}:0.1.0:chrome:bad`, '2']]).totals.bad, 2);
 });

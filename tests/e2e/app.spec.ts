@@ -285,7 +285,7 @@ test.describe('Brandt-Daroff Timer E2E', () => {
     expect(capturedBody).toEqual({
       rating: 'great',
       version: '0.1.0',
-      browser: 'chrome-web',
+      browser: 'chrome',
     });
 
     await page.keyboard.press('Escape');

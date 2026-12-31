@@ -32,30 +32,30 @@ describe('feedback utilities', () => {
   });
 
   it('detects browser families safely without exposing UA strings', () => {
-    expect(detectBrowserFamily({ userAgent: 'Mozilla/5.0 Edg/130.0' })).toBe('edge-web');
-    expect(detectBrowserFamily({ userAgent: 'Mozilla/5.0 Firefox/131.0' })).toBe('firefox-web');
+    expect(detectBrowserFamily({ userAgent: 'Mozilla/5.0 Edg/130.0' })).toBe('edge');
+    expect(detectBrowserFamily({ userAgent: 'Mozilla/5.0 Firefox/131.0' })).toBe('firefox');
     expect(detectBrowserFamily({ userAgent: 'Mozilla/5.0 Chrome/130.0 Safari/537.36' })).toBe(
-      'chrome-web',
+      'chrome',
     );
-    expect(detectBrowserFamily({ userAgent: 'Mozilla/5.0 CriOS/130.0 Mobile' })).toBe('chrome-web');
+    expect(detectBrowserFamily({ userAgent: 'Mozilla/5.0 CriOS/130.0 Mobile' })).toBe('chrome');
     expect(detectBrowserFamily({ userAgent: 'Mozilla/5.0 Version/17.0 Safari/605.1.15' })).toBe(
-      'safari-web',
+      'safari',
     );
-    expect(detectBrowserFamily({ userAgent: 'CustomAgent/1.0' })).toBe('other-web');
-    expect(detectBrowserFamily({ userAgent: '' })).toBe('other-web');
-    expect(detectBrowserFamily(null)).toBe('other-web');
+    expect(detectBrowserFamily({ userAgent: 'CustomAgent/1.0' })).toBe('other');
+    expect(detectBrowserFamily({ userAgent: '' })).toBe('other');
+    expect(detectBrowserFamily(null)).toBe('other');
   });
 
   it('builds sanitized payloads with fallback version', () => {
-    expect(buildFeedbackPayload({ rating: 'good', version: '1.2.3', browser: 'firefox-web' })).toEqual({
+    expect(buildFeedbackPayload({ rating: 'good', version: '1.2.3', browser: 'firefox' })).toEqual({
       rating: 'good',
       version: '1.2.3',
-      browser: 'firefox-web',
+      browser: 'firefox',
     });
-    expect(buildFeedbackPayload({ rating: 'bad', version: 'invalid', browser: 'chrome-web' })).toEqual({
+    expect(buildFeedbackPayload({ rating: 'bad', version: 'invalid', browser: 'chrome' })).toEqual({
       rating: 'bad',
       version: APP_VERSION,
-      browser: 'chrome-web',
+      browser: 'chrome',
     });
   });
 
@@ -64,7 +64,7 @@ describe('feedback utilities', () => {
     const res = await submitAnonymousFeedback({
       rating: 'great',
       version: '0.1.0',
-      browser: 'chrome-web',
+      browser: 'chrome',
       endpoint: 'https://example.workers.dev/vote',
       fetchImpl: okFetch,
     });
@@ -75,7 +75,7 @@ describe('feedback utilities', () => {
         method: 'POST',
         credentials: 'omit',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rating: 'great', version: '0.1.0', browser: 'chrome-web' }),
+        body: JSON.stringify({ rating: 'great', version: '0.1.0', browser: 'chrome' }),
       }),
     );
 

@@ -1,11 +1,11 @@
 export const APP_ID = 'brandt-daroff-lite';
 export const ALLOWED_RATINGS = Object.freeze(['great', 'good', 'okay', 'bad']);
 export const ALLOWED_BROWSERS = Object.freeze([
-  'chrome-web',
-  'firefox-web',
-  'safari-web',
-  'edge-web',
-  'other-web',
+  'chrome',
+  'firefox',
+  'safari',
+  'edge',
+  'other',
 ]);
 export const ALLOWED_KEYS = Object.freeze(['rating', 'version', 'browser']);
 export const VERSION_REGEX = /^\d{1,2}\.\d{1,2}\.\d{1,2}$/;
@@ -23,6 +23,14 @@ export const CORS_HEADERS = Object.freeze({
 const ALLOWED_RATING_SET = new Set(ALLOWED_RATINGS);
 const ALLOWED_BROWSER_SET = new Set(ALLOWED_BROWSERS);
 const ALLOWED_KEY_SET = new Set(ALLOWED_KEYS);
+
+export function normalizeBrowser(browser) {
+  if (typeof browser !== 'string') {
+    return null;
+  }
+  const normalized = browser.endsWith('-web') ? browser.slice(0, -4) : browser;
+  return ALLOWED_BROWSER_SET.has(normalized) ? normalized : null;
+}
 
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder('utf-8', { fatal: true });
@@ -105,13 +113,14 @@ export function validateVotePayload(payload) {
     return { ok: false, error: 'Invalid version' };
   }
 
-  if (typeof browser !== 'string' || !ALLOWED_BROWSER_SET.has(browser)) {
+  const normalizedBrowser = normalizeBrowser(browser);
+  if (!normalizedBrowser) {
     return { ok: false, error: 'Invalid browser' };
   }
 
   return {
     ok: true,
-    value: { rating, version, browser },
+    value: { rating, version, browser: normalizedBrowser },
   };
 }
 
@@ -204,10 +213,11 @@ export function aggregateStats(entries, appId = APP_ID) {
       continue;
     }
 
-    const [, , version, browser, rating] = parts;
+    const [, , version, rawBrowser, rating] = parts;
+    const browser = normalizeBrowser(rawBrowser);
     if (
       !VERSION_REGEX.test(version) ||
-      !ALLOWED_BROWSER_SET.has(browser) ||
+      !browser ||
       !ALLOWED_RATING_SET.has(rating)
     ) {
       continue;

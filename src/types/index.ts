@@ -51,7 +51,7 @@ export interface PausedSession {
 
 export type FeedbackRating = 'great' | 'good' | 'okay' | 'bad';
 
-export type BrowserFamily = 'chrome-web' | 'firefox-web' | 'safari-web' | 'edge-web' | 'other-web';
+export type BrowserFamily = 'chrome' | 'firefox' | 'safari' | 'edge' | 'other';
 
 export interface FeedbackState {
   openCount: number;

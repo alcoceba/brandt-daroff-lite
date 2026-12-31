@@ -33,12 +33,12 @@ export function detectBrowserFamily(
   nav: Pick<Navigator, 'userAgent'> | null = typeof navigator !== 'undefined' ? navigator : null,
 ): BrowserFamily {
   const ua = nav?.userAgent ?? '';
-  if (!ua) return 'other-web';
-  if (/Edg\//i.test(ua)) return 'edge-web';
-  if (/Firefox\//i.test(ua)) return 'firefox-web';
-  if (/Chrome\//i.test(ua) || /CriOS\//i.test(ua)) return 'chrome-web';
-  if (/Safari\//i.test(ua)) return 'safari-web';
-  return 'other-web';
+  if (!ua) return 'other';
+  if (/Edg\//i.test(ua)) return 'edge';
+  if (/Firefox\//i.test(ua)) return 'firefox';
+  if (/Chrome\//i.test(ua) || /CriOS\//i.test(ua)) return 'chrome';
+  if (/Safari\//i.test(ua)) return 'safari';
+  return 'other';
 }
 
 export function buildFeedbackPayload({
